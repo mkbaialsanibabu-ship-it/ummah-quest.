@@ -106,6 +106,40 @@ function renderWorld(){
  $("worldHint").textContent=unlockedCount+" / "+worldPlaces.length+(lang==="ha"?" yankuna a buɗe":lang==="ar"?" مناطق مفتوحة":" regions open");
 }
 
+
+let activeNarration=null;
+function stopGuideVoice(){
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ activeNarration=null;
+ const button=$("sceneVoice");
+ if(button){button.classList.remove("speaking");button.setAttribute("aria-pressed","false");button.textContent=lang==="ha"?"▶ Saurari Aminu":lang==="ar"?"▶ استمع إلى أمين":"▶ Listen to Aminu";}
+}
+function speakGuideStory(){
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
+  $("voiceStatus").textContent=lang==="ha"?"Wannan burauzar ba ta goyon bayan karanta murya.":lang==="ar"?"هذا المتصفح لا يدعم القراءة الصوتية.":"Speech playback is not supported in this browser.";return;
+ }
+ if(window.speechSynthesis.speaking){stopGuideVoice();return}
+ const locale={ha:"ha-NG",en:"en-US",ar:"ar-SA"}[lang]||"en-US";
+ const voices=window.speechSynthesis.getVoices();
+ const voice=voices.find(v=>v.lang.toLowerCase()===locale.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(lang+"-"));
+ if(!voice&&lang==="ha"){
+  $("voiceStatus").textContent="Ba a samu muryar Hausa a wayarka ba. Ka duba saitin Text-to-speech na Android ka sauke muryar Hausa idan tana nan.";
+  return;
+ }
+ const textToRead=$("sceneDialogue").textContent+" "+$("sceneDescription").textContent;
+ const utterance=new SpeechSynthesisUtterance(textToRead);
+ utterance.lang=locale;utterance.rate=lang==="ar"?0.88:0.94;utterance.pitch=1.02;
+ if(voice)utterance.voice=voice;
+ activeNarration=utterance;
+ const button=$("sceneVoice");
+ button.classList.add("speaking");button.setAttribute("aria-pressed","true");
+ button.textContent=lang==="ha"?"■ Dakatar":lang==="ar"?"■ إيقاف":"■ Stop";
+ $("voiceStatus").textContent=lang==="ha"?"Aminu yana karanta labarin…":lang==="ar"?"أمين يقرأ القصة…":"Aminu is reading the story…";
+ utterance.onend=()=>{if(activeNarration===utterance){activeNarration=null;button.classList.remove("speaking");button.setAttribute("aria-pressed","false");button.textContent=lang==="ha"?"▶ Sake sauraro":lang==="ar"?"▶ استمع مجدداً":"▶ Listen again";$("voiceStatus").textContent=lang==="ha"?"An kammala karantawa.":lang==="ar"?"اكتملت القراءة.":"Story narration finished."}};
+ utterance.onerror=()=>{if(activeNarration===utterance){activeNarration=null;button.classList.remove("speaking");button.setAttribute("aria-pressed","false");$("voiceStatus").textContent=lang==="ha"?"An samu matsala wajen kunna murya.":lang==="ar"?"تعذّر تشغيل الصوت.":"Could not play speech."}};
+ window.speechSynthesis.cancel();window.speechSynthesis.speak(utterance);
+}
+
 function openStoryScene(i){
  const p=worldPlaces[i],stage=questStages[i],hero=heroDefs.find(h=>h.id===state.heroId)||heroDefs[0];
  const dialogue={
@@ -123,10 +157,12 @@ function openStoryScene(i){
  $("sceneReward").textContent="✦ +"+stage.reward+" XP";
  $("sceneStart").textContent=lang==="ha"?"Fara ƙalubale →":lang==="ar"?"ابدأ التحدي ←":"Start challenge →";
  $("storyScene").classList.remove("hidden");
- $("sceneStart").onclick=()=>{$("storyScene").classList.add("hidden");startGame(stage.game,i)};
+ $("voiceStatus").textContent="";stopGuideVoice();
+ $("sceneVoice").onclick=speakGuideStory;
+ $("sceneStart").onclick=()=>{stopGuideVoice();$("storyScene").classList.add("hidden");startGame(stage.game,i)};
 }
-$("closeScene").addEventListener("click",()=>$("storyScene").classList.add("hidden"));
-$("storyScene").addEventListener("click",e=>{if(e.target===$("storyScene"))$("storyScene").classList.add("hidden")});
+$("closeScene").addEventListener("click",()=>{stopGuideVoice();$("storyScene").classList.add("hidden")});
+$("storyScene").addEventListener("click",e=>{if(e.target===$("storyScene")){stopGuideVoice();$("storyScene").classList.add("hidden")}});
 
 function showWorldPlace(i){
  const p=worldPlaces[i],open=i===0||!!(state.questLevels[i-1]&&state.questLevels[i-1].done);if(!open)return;
@@ -174,7 +210,7 @@ function closeModal(){$("gameModal").classList.add("hidden");$("nextQuestion").o
 function startMemory(){const chosen=[...memoryPairs].sort(()=>Math.random()-.5).slice(0,4);const cards=chosen.flatMap((p,i)=>[{id:i,text:p.ar,pair:i},{id:i,text:p[lang],pair:i}]).sort(()=>Math.random()-.5);let open=[],matched=0,moves=0;$("modalTitle").textContent=t("memory");$("modalEyebrow").textContent="UMMAH QUEST / MEMORY";$("gameModal").classList.remove("hidden");$("questionCount").textContent="0 / 4";$("questionProgress").style.width="0%";$("feedback").textContent="";$("nextQuestion").disabled=true;$("nextQuestion").textContent=t("finish");$("quizContent").innerHTML='<p class="question">'+(lang==="ha"?"Haɗa kalmar Larabci da ma'anarta.":lang==="ar"?"طابق الكلمة العربية مع معناها.":"Match each Arabic word with its meaning.")+'</p><div class="memory-grid">'+cards.map((c,i)=>'<button class="answer-btn memory-card" data-card="'+i+'">?</button>').join("")+'</div>';$("quizContent").insertAdjacentHTML("beforeend",'<style>.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.memory-card{min-height:68px;text-align:center;font-size:14px;font-weight:800}.memory-card.revealed{border-color:#9fd5a8;color:#dff3df}.memory-card.matched{background:#1a4938;border-color:#75c995}</style>');document.querySelectorAll("[data-card]").forEach(btn=>btn.addEventListener("click",()=>{const i=+btn.dataset.card;if(btn.disabled||open.length===2)return;btn.textContent=cards[i].text;btn.classList.add("revealed");open.push({i,btn});if(open.length===2){moves++;if(cards[open[0].i].pair===cards[open[1].i].pair){open.forEach(x=>{x.btn.classList.add("matched");x.btn.disabled=true});matched++;$("questionCount").textContent=matched+" / 4";$("questionProgress").style.width=matched/4*100+"%";open=[];if(matched===4){score=Math.max(1,50-moves*2);let chapterBonus=0;if(activeStage>=0){const old=state.questLevels[activeStage]||{};state.questLevels[activeStage]={done:true,stars:Math.max(old.stars||0,3)};if(!old.done){chapterBonus=questStages[activeStage].reward;collectRelic(activeStage);}}state.xp+=score+chapterBonus;if(!dailyDone){dailyDone=true;state.xp+=30}state.completed++;save();renderQuestMap();showChapter(Math.min(activeStage+1,questStages.length-1));$("feedback").textContent="+"+(score+chapterBonus)+" XP";$("nextQuestion").disabled=false;$("nextQuestion").textContent=t("again");$("nextQuestion").onclick=()=>{closeModal();startGame("memory")};$("quizContent").insertAdjacentHTML("beforeend",'<div class="result-score"><h3>'+t("excellent")+'</h3><p>+'+score+' XP</p></div>')}}else{const pair=open;setTimeout(()=>pair.forEach(x=>{x.btn.textContent="?";x.btn.classList.remove("revealed")}),750);open=[]}}}))}
 $("gameGrid").addEventListener("click",e=>{const card=e.target.closest("[data-game]");if(card)startGame(card.dataset.game)});
 $("closeModal").addEventListener("click",closeModal);$("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal"))closeModal()});$("nextQuestion").addEventListener("click",next);
-$("languageSelect").addEventListener("change",e=>{lang=e.target.value;applyLanguage()});
+$("languageSelect").addEventListener("change",e=>{stopGuideVoice();lang=e.target.value;applyLanguage()});
 $("soundToggle").addEventListener("click",()=>{state.sound=!state.sound;save();$("soundToggle").textContent=state.sound?"♫":"♪";showToast(t(state.sound?"soundOn":"soundOff"))});
 function updateStreak(){const today=new Date().toISOString().slice(0,10);if(state.lastDay!==today){const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);state.streak=state.lastDay===yesterday?state.streak+1:1;state.lastDay=today;save()}}
 updateStreak();applyLanguage();renderHeroes();renderWorld();renderRelics();showChapter(0);
