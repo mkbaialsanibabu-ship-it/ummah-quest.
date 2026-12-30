@@ -1,0 +1,9 @@
+{
+  "name": "ummah-quest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UMMAH QUEST global Islamic learning game",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  }
+}
