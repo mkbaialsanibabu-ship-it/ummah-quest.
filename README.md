@@ -19,8 +19,13 @@ Open index.html in a browser, or serve the folder with any static web server. No
 - Sound toggle, accessible controls and reduced-motion support.
 - Responsive layout designed for mobile browsers.
 
-## Global competition status
-The Global Arena is a planned feature, not yet a live international competition. Real global rankings require player accounts, a trusted server-side score validation system, persistent cloud storage, anti-cheat controls and tournament rules. Until those are implemented, the site must not display fabricated global players or rankings.
+## Global Arena foundation
+- The Global Arena now has daily, weekly and all-time leaderboard views, plus a two-letter country filter.
+- `functions/api/arena/leaderboard.js` reads only verified score events from Neon Postgres. It never accepts score submissions from the browser.
+- `arena/schema.sql` defines the initial player and verified-score tables.
+- The leaderboard intentionally shows no sample players. It reports an unavailable state until the database is configured and the schema is applied.
+- Secure player authentication, server-side challenge validation, tournament scheduling, and the score-submission workflow are still required before international competition can open.
+- Configure `DATABASE_URL` as a server-side Pages Function secret. Never put the database connection string in `app.js`, HTML, or other public files.
 
 ## Content integrity
 Questions include source/reference labels. Quran questions refer to surah/ayah locations; hadith-based foundational knowledge cites well-known collections. This is an educational game, not a source of fatwas. Have qualified reviewers verify and expand the question bank before public launch. Do not add unverified narrations or attribute quotations without checking the original source.
@@ -29,11 +34,11 @@ Questions include source/reference labels. Quran questions refer to surah/ayah l
 Progress is currently stored in the current browser using localStorage. It is not synced across devices or accounts.
 
 ## Roadmap
-1. Review and expand the vetted question bank with qualified Islamic reviewers.
+1. Configure Neon Postgres securely and apply `arena/schema.sql`.
 2. Add secure player accounts and cloud-synced progress.
-3. Build real international tournaments, country/region rankings and fair matchmaking.
-4. Add server-side score validation, anti-cheat protections and moderation.
-5. Add richer 2D quest maps and lightweight 3D-inspired scenes.
+3. Implement server-validated challenge attempts and anti-cheat controls.
+4. Open daily/weekly tournaments and country rankings after validation is complete.
+5. Review and expand the vetted question bank with qualified Islamic reviewers.
 
 ## Deploy
 Static website: publish the repository root with GitHub Pages or Cloudflare Pages. No build command is required; output directory is /.
