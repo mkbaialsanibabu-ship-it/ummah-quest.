@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ha">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071b1a">
+  <meta name="description" content="UMMAH QUEST — learn, play and grow in Islamic knowledge. Hausa, English and Arabic.">
+  <title>UMMAH QUEST — Learn. Play. Grow.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="UMMAH QUEST home"><span class="brand-mark">UQ</span><span>UMMAH <b>QUEST</b><small>LEARN · PLAY · GROW</small></span></a>
+    <div class="top-actions">
+      <div class="xp-pill"><span>✦</span><b id="headerXp">0</b><small>XP</small></div>
+      <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Sound">♫</button>
+      <select id="languageSelect" aria-label="Language"><option value="ha">Hausa</option><option value="en">English</option><option value="ar">العربية</option></select>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span><span data-i18n="welcomeEyebrow">ILIMI CIKIN WASA</span></div>
+        <h1 data-i18n="heroTitle">Ka koyi. Ka taka. <em>Ka bunƙasa.</em></h1>
+        <p data-i18n="heroText">Tafiya mai cike da ƙalubale don ƙara ilimin Musulunci — a hankali, cikin nishaɗi.</p>
+        <div class="hero-meta"><span>☾ <span data-i18n="dailyQuest">Kalubalen yau</span></span><span class="meta-divider"></span><span id="dailyLabel">+30 XP</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="moon">☾</div><div class="star star-a">✦</div><div class="star star-b">✧</div><div class="art-caption">بِسْمِ اللَّهِ</div></div>
+    </section>
+    <section class="stats-grid" aria-label="Player progress">
+      <article class="stat-card"><span class="stat-icon green">✦</span><div><small data-i18n="totalXp">Jimillar maki</small><strong id="statXp">0</strong></div><span class="stat-foot">XP</span></article>
+      <article class="stat-card"><span class="stat-icon gold">♜</span><div><small data-i18n="level">Mataki</small><strong id="statLevel">1</strong></div><span class="stat-foot" id="levelName">Beginner</span></article>
+      <article class="stat-card"><span class="stat-icon blue">♧</span><div><small data-i18n="streak">Kwanakin jere</small><strong id="statStreak">0</strong></div><span class="stat-foot" data-i18n="days">days</span></article>
+    </section>
+    <section class="section-heading"><div><div class="eyebrow muted" data-i18n="choosePath">KA ZAƁI HANYARKA</div><h2 data-i18n="adventures">Fara kasada</h2></div><span class="section-note" data-i18n="pickChallenge">Zaɓi ƙalubale ka fara samun maki</span></section>
+    <section class="game-grid" id="gameGrid">
+      <button class="game-card featured" data-game="quran"><span class="game-number">01 / QURAN</span><span class="game-symbol">۞</span><span class="game-title" data-i18n="quranTitle">Tafiyar Alƙur'ani</span><span class="game-desc" data-i18n="quranDesc">Tambayoyi kan surori da ayoyi.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
+      <button class="game-card" data-game="knowledge"><span class="game-number">02 / DEEN</span><span class="game-symbol">☪</span><span class="game-title" data-i18n="knowledgeTitle">Ilimin Musulunci</span><span class="game-desc" data-i18n="knowledgeDesc">Ka gwada iliminka na asali.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
+      <button class="game-card" data-game="history"><span class="game-number">03 / HISTORY</span><span class="game-symbol">⌂</span><span class="game-title" data-i18n="historyTitle">Tarihin Musulunci</span><span class="game-desc" data-i18n="historyDesc">Koyi darussa daga tarihi.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
+      <button class="game-card" data-game="arabic"><span class="game-number">04 / LANGUAGE</span><span class="game-symbol arabic-symbol">ض</span><span class="game-title" data-i18n="arabicTitle">Gwanin Larabci</span><span class="game-desc" data-i18n="arabicDesc">Kalmomi da ma'anoninsu.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
+      <button class="game-card" data-game="memory"><span class="game-number">05 / BRAIN</span><span class="game-symbol">▦</span><span class="game-title" data-i18n="memoryTitle">Ƙwaƙwalwa</span><span class="game-desc" data-i18n="memoryDesc">Haɗa kalma da ma'anarta.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
+      <article class="game-card arena-card"><span class="game-number">06 / GLOBAL</span><span class="game-symbol">◎</span><span class="game-title" data-i18n="arenaTitle">Filin Duniya</span><span class="game-desc" data-i18n="arenaDesc">Gasa da 'yan wasa a duniya.</span><span class="coming-soon" data-i18n="comingSoon">YANA TAFE</span></article>
+    </section>
+    <section class="lower-grid">
+      <article class="panel daily-panel"><div class="panel-top"><div><div class="eyebrow muted" data-i18n="today">NA YAU</div><h3 data-i18n="dailyTitle">Ƙalubalen yau</h3></div><span class="daily-icon">✧</span></div><p data-i18n="dailyText">Kammala wasa guda domin samun ƙarin maki.</p><div class="progress-track"><span id="dailyProgress"></span></div><div class="progress-label"><span id="dailyStatus">0 / 1</span><b>+30 XP</b></div></article>
+      <article class="panel badge-panel"><div class="panel-top"><div><div class="eyebrow muted" data-i18n="achievements">NASARORI</div><h3 data-i18n="yourBadges">Lambobin yabo</h3></div><span class="daily-icon">♛</span></div><div class="badges-row" id="badgesRow"><span class="badge-lock">✦</span><span class="badge-lock">۞</span><span class="badge-lock">☾</span><span class="badge-lock">♜</span></div><p class="badge-hint" data-i18n="badgeHint">Ka yi wasa domin buɗe lambobin yabo.</p></article>
+    </section>
+    <footer><span>UMMAH QUEST © 2026</span><span data-i18n="footerText">Ilmi mai amfani. Wasa mai ma'ana.</span><span>بِسْمِ اللَّهِ</span></footer>
+  </main>
+  <div class="modal-backdrop hidden" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="game-modal"><button class="close-btn" id="closeModal" aria-label="Close">×</button><div class="eyebrow muted" id="modalEyebrow">QUEST / 01</div><h2 id="modalTitle">Quiz</h2><div class="quiz-progress"><span id="questionCount">1 / 5</span><div class="progress-track"><span id="questionProgress"></span></div></div><div id="quizContent"></div><div class="modal-footer"><span id="feedback" aria-live="polite"></span><button class="primary-btn" id="nextQuestion" disabled data-i18n="next">Na gaba →</button></div></section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
