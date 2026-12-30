@@ -110,3 +110,27 @@
 
 /* Hero powers inside chapter battles */
 .hero-skill-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff12}.hero-skill-row>span{font-size:10px;font-weight:800;color:#e8d49b}.hero-skill-btn{border:1px solid #d9c27a88;border-radius:9px;background:#e5c47c1c;color:#f0d99d;padding:8px 11px;font:800 9px "DM Sans";cursor:pointer;white-space:nowrap}.hero-skill-btn:disabled{opacity:.45;cursor:default}.hero-skill-status{min-height:12px;margin:6px 0 0;color:#b9d8b9;font-size:9px;line-height:1.5}.answer-btn.skill-eliminated{opacity:.22;text-decoration:line-through;pointer-events:none}
+
+
+/* Global Arena — honest, server-backed international leaderboard */
+.arena-section{margin:18px 0;padding:20px;scroll-margin-top:18px}
+.arena-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.arena-feature{min-height:104px;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#18392f,#102722);display:flex;flex-direction:column;gap:7px}
+.arena-feature>span{font-size:23px}.arena-feature strong{font-size:12px}.arena-feature small{font-size:9px;color:var(--muted);line-height:1.5}
+.arena-toolbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.arena-periods{display:flex;gap:5px;padding:4px;border:1px solid var(--line);border-radius:11px;background:#081b19}
+.arena-period{border:0;border-radius:8px;background:transparent;color:var(--muted);padding:9px 12px;font:700 10px "DM Sans";cursor:pointer}
+.arena-period.active{background:#d9c27a;color:#13251e}
+.arena-filter{display:grid;gap:5px;min-width:112px}.arena-filter label{font-size:9px;color:var(--muted)}
+.arena-filter input{width:100%;max-width:150px;border:1px solid var(--line);border-radius:9px;background:#0b211e;color:var(--text);padding:9px 10px;font:700 11px "DM Sans";text-transform:uppercase}
+.arena-refresh{margin-left:auto;border:1px solid #9bcaa466;border-radius:9px;background:#8bc99c15;color:#bde1c1;padding:10px 13px;font:800 10px "DM Sans";cursor:pointer}
+.arena-board{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#0a1e1c}
+.arena-board-head{display:flex;justify-content:space-between;align-items:center;padding:14px 15px;background:#142f2a;border-bottom:1px solid var(--line)}
+.arena-board-head strong{font-size:12px}.arena-board-head span{font-size:9px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.arena-status{padding:22px 16px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}
+.arena-player-row{display:grid;grid-template-columns:42px minmax(0,1fr) 52px 82px;gap:8px;align-items:center;padding:12px 15px;border-bottom:1px solid #ffffff0d}
+.arena-player-row:last-child{border-bottom:0}.arena-rank{color:var(--gold);font-size:11px}.arena-player-name{font-size:11px;font-weight:700;overflow-wrap:anywhere}.arena-player-country{font-size:9px;color:var(--muted);text-align:center}.arena-player-score{text-align:right;font-size:10px;color:#bde1c1}
+.arena-integrity{font-size:9px;line-height:1.6;color:var(--muted);margin:12px 2px 0}
+[dir="rtl"] .arena-section{text-align:right}[dir="rtl"] .arena-refresh{margin-left:0;margin-right:auto}[dir="rtl"] .arena-player-score{text-align:left}
+@media(max-width:600px){.arena-section{padding:14px}.arena-feature-grid{gap:7px}.arena-feature{padding:10px 8px;min-height:100px}.arena-feature strong{font-size:10px}.arena-feature small{font-size:8px}.arena-toolbar{align-items:stretch}.arena-periods{width:100%;justify-content:space-between}.arena-period{flex:1;padding:9px 6px;font-size:9px}.arena-filter{flex:1}.arena-refresh{align-self:end}.arena-player-row{grid-template-columns:34px minmax(0,1fr) 38px 66px;padding:11px 10px;gap:5px}}
+@media(prefers-reduced-motion:reduce){.arena-section *{scroll-behavior:auto}}
