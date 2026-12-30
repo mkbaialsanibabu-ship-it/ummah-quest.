@@ -42,7 +42,30 @@
       <button class="game-card" data-game="history"><span class="game-number">03 / HISTORY</span><span class="game-symbol">⌂</span><span class="game-title" data-i18n="historyTitle">Tarihin Musulunci</span><span class="game-desc" data-i18n="historyDesc">Koyi darussa daga tarihi.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
       <button class="game-card" data-game="arabic"><span class="game-number">04 / LANGUAGE</span><span class="game-symbol arabic-symbol">ض</span><span class="game-title" data-i18n="arabicTitle">Gwanin Larabci</span><span class="game-desc" data-i18n="arabicDesc">Kalmomi da ma'anoninsu.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
       <button class="game-card" data-game="memory"><span class="game-number">05 / BRAIN</span><span class="game-symbol">▦</span><span class="game-title" data-i18n="memoryTitle">Ƙwaƙwalwa</span><span class="game-desc" data-i18n="memoryDesc">Haɗa kalma da ma'anarta.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
-      <article class="game-card arena-card"><span class="game-number">06 / GLOBAL</span><span class="game-symbol">◎</span><span class="game-title" data-i18n="arenaTitle">Filin Duniya</span><span class="game-desc" data-i18n="arenaDesc">Gasa da 'yan wasa a duniya.</span><span class="coming-soon" data-i18n="comingSoon">YANA TAFE</span></article>
+      <button class="game-card arena-card" type="button" data-open-arena><span class="game-number">06 / GLOBAL</span><span class="game-symbol">◎</span><span class="game-title" data-i18n="arenaTitle">Global Arena</span><span class="game-desc" data-i18n="arenaDesc">Compete with players worldwide.</span><span class="coming-soon" data-i18n="comingSoon">OPEN ARENA</span></button>
+    </section>
+    <section class="arena-section panel" id="globalArena" aria-labelledby="arenaHeading">
+      <div class="section-heading"><div><div class="eyebrow muted" id="arenaEyebrow">INTERNATIONAL COMPETITION</div><h2 id="arenaHeading">Global Arena</h2></div><span class="section-note" id="arenaSubtitle">A fair place to compete and represent your country</span></div>
+      <div class="arena-feature-grid">
+        <article class="arena-feature"><span>⚡</span><strong id="arenaDailyTitle">Daily Sprint</strong><small id="arenaDailyDesc">Fast daily knowledge challenges</small></article>
+        <article class="arena-feature"><span>🏆</span><strong id="arenaWeeklyTitle">Weekly League</strong><small id="arenaWeeklyDesc">Climb the weekly rankings</small></article>
+        <article class="arena-feature"><span>🌍</span><strong id="arenaNationsTitle">Nations Cup</strong><small id="arenaNationsDesc">Represent your country</small></article>
+      </div>
+      <div class="arena-toolbar">
+        <div class="arena-periods" role="group" aria-label="Leaderboard period">
+          <button type="button" class="arena-period active" data-arena-period="daily" id="arenaDailyTab">Daily</button>
+          <button type="button" class="arena-period" data-arena-period="weekly" id="arenaWeeklyTab">Weekly</button>
+          <button type="button" class="arena-period" data-arena-period="all" id="arenaAllTab">All time</button>
+        </div>
+        <div class="arena-filter"><label for="arenaCountryFilter" id="arenaCountryLabel">Country filter</label><input id="arenaCountryFilter" maxlength="2" autocomplete="off" placeholder="e.g. NG" aria-label="Two-letter country code"></div>
+        <button type="button" class="arena-refresh" id="arenaRefresh">↻ <span id="arenaRefreshText">Refresh</span></button>
+      </div>
+      <div class="arena-board">
+        <div class="arena-board-head"><strong id="arenaBoardTitle">World leaderboard</strong><span id="arenaBoardScope">GLOBAL</span></div>
+        <div id="arenaStatus" class="arena-status" role="status" aria-live="polite">Connecting to the competition server…</div>
+        <div id="arenaLeaderboard" class="arena-leaderboard" aria-live="polite"></div>
+      </div>
+      <p class="arena-integrity" id="arenaIntegrity">Only verified competition scores belong on this leaderboard. No sample players or invented rankings are shown.</p>
     </section>
     <section class="quest-section"><div class="section-heading"><div><div class="eyebrow muted" data-i18n="journeyLabel">HANYAR CI GABA</div><h2 data-i18n="journeyTitle">Taswirar Tafiya</h2></div><span class="section-note" data-i18n="journeyHint">Buɗe mataki ta hanyar kammala wasa</span></div><div class="adventure-guide"><div class="guide-avatar">A</div><div><strong data-i18n="guideName">Aminu, Jagoran Tafiya</strong><p data-i18n="guideIntro">Ka kammala matakai, ka koyi darussa, ka tara taurari.</p></div></div><div class="quest-map" id="questMap" aria-live="polite"></div><div class="quest-detail" id="questDetail" aria-live="polite"></div></section>
 
