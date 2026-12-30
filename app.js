@@ -97,6 +97,12 @@ function renderWorld(){
  const root=$("worldMap");if(!root)return;
  const unlockedCount=worldPlaces.filter(p=>p.stage===0||(state.questLevels[p.stage-1]&&state.questLevels[p.stage-1].done)).length;
  root.innerHTML=worldPlaces.map(p=>{const open=p.stage===0||!!(state.questLevels[p.stage-1]&&state.questLevels[p.stage-1].done),visited=state.worldVisits.includes(p.stage),current=open&&!visited;return '<button class="world-stop '+(visited?"visited":"")+' '+(current?"current":"")+'" data-place="'+p.stage+'" '+(open?"":"disabled")+'><span class="place-icon">'+(open?p.icon:"🔒")+'</span><strong>'+worldText(p.name)+'</strong><small>'+(visited?(lang==="ha"?"An ziyarta":lang==="ar"?"تمت الزيارة":"Visited"):open?(lang==="ha"?"A buɗe":lang==="ar"?"مفتوح":"Open"):(lang==="ha"?"A kulle":lang==="ar"?"مغلق":"Locked"))+'</small></button>'}).join("");
+ const hero=heroDefs.find(h=>h.id===state.heroId)||heroDefs[0];
+ let travelerStage=0;
+ while(travelerStage<worldPlaces.length-1&&state.questLevels[travelerStage]&&state.questLevels[travelerStage].done)travelerStage++;
+ const coords=[{x:16,y:25},{x:50,y:25},{x:84,y:25},{x:84,y:75},{x:50,y:75},{x:16,y:75}][travelerStage];
+ root.insertAdjacentHTML("beforeend",'<div class="traveler-marker" style="--travel-x:'+coords.x+'%;--travel-y:'+coords.y+'%" aria-label="'+heroText(hero.name)+'">'+hero.icon+'<span>'+heroText(hero.name)+'</span></div>');
+
  $("worldHint").textContent=unlockedCount+" / "+worldPlaces.length+(lang==="ha"?" yankuna a buɗe":lang==="ar"?" مناطق مفتوحة":" regions open");
 }
 function showWorldPlace(i){
