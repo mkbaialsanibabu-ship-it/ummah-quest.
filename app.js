@@ -30,7 +30,7 @@ arabic:[
 const memoryPairs=[{ar:"كِتَابٌ",ha:"Littafi",en:"Book",meaning:"book"},{ar:"مَاءٌ",ha:"Ruwa",en:"Water",meaning:"water"},{ar:"بَيْتٌ",ha:"Gida",en:"House",meaning:"house"},{ar:"عِلْمٌ",ha:"Ilimi",en:"Knowledge",meaning:"knowledge"}];
 const defaultState={xp:0,completed:0,streak:0,lastDay:"",badges:[],sound:true};
 let state={...defaultState,...JSON.parse(localStorage.getItem("uq-progress")||"{}")};
-let lang="ha",current=[],index=0,score=0,selected=false,activeGame="",activeStage=-1,dailyDone=!!state.dailyDone,heroSkillUsed=false,heroShieldReady=false;
+let lang="en",current=[],index=0,score=0,selected=false,activeGame="",activeStage=-1,dailyDone=!!state.dailyDone,heroSkillUsed=false,heroShieldReady=false;
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem("uq-progress",JSON.stringify({...state,dailyDone}));renderStats();renderQuestMap();renderHeroes();renderWorld();renderRelics()}
 function t(k){return translations[lang][k]||translations.en[k]||k}
