@@ -10,3 +10,14 @@
 
 .world-section{margin:18px 0;padding:20px}.world-map{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:17px;border:1px solid #a6c8a522;border-radius:16px;background:radial-gradient(ellipse at 50% 45%,#1b4b3c 0%,#102b27 60%,#0b201e 100%);overflow:hidden}.world-map:before{content:"";position:absolute;inset:15% 8%;border:1px dashed #d7c47c44;border-radius:48% 42% 52% 38%;transform:rotate(-13deg);pointer-events:none}.world-stop{position:relative;z-index:1;min-height:104px;border:1px solid var(--line);border-radius:13px;background:#102b27eF;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 5px;font:inherit;cursor:pointer}.world-stop:disabled{opacity:.38;cursor:not-allowed;filter:grayscale(.8)}.world-stop.current{border-color:var(--gold);box-shadow:0 0 18px #e5c47c22}.world-stop.visited{border-color:#8bc99c88;background:#173c31}.world-stop .place-icon{font-size:24px}.world-stop strong{font-size:10px;text-align:center}.world-stop small{font-size:8px;color:var(--muted)}.world-detail{margin-top:12px;padding:14px;border-radius:13px;background:#142f2a;border:1px solid var(--line);min-height:86px}.world-detail strong{font-size:13px}.world-detail p{font-size:10px;line-height:1.7;color:var(--muted);margin:6px 0 10px}.world-start{border:0;border-radius:9px;padding:9px 13px;background:var(--green);color:#10251f;font:800 10px "DM Sans";cursor:pointer}.world-progress{font-size:9px;color:var(--gold);margin-top:8px}
 @media(max-width:520px){.world-section{padding:14px}.world-map{gap:7px;padding:10px}.world-stop{min-height:91px}.world-stop .place-icon{font-size:21px}.world-stop strong{font-size:9px}}
+
+.relic-heading{display:flex;align-items:center;justify-content:space-between;margin:18px 0 9px;font-size:12px}
+.relic-heading span{font-size:9px;color:var(--gold)}
+.relic-collection{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.relic-card{min-height:88px;padding:10px 5px;border:1px dashed #9db4a933;border-radius:11px;background:#0b201e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;opacity:.62}
+.relic-card.collected{border-style:solid;border-color:#d9c27a99;background:#2b3023;opacity:1;box-shadow:inset 0 0 0 1px #d9c27a22}
+.relic-card span{font-size:21px;filter:grayscale(1)}
+.relic-card.collected span{filter:none}
+.relic-card strong{font-size:8px;line-height:1.35}
+.relic-card small{font-size:7px;color:var(--muted);line-height:1.3}
+@media(max-width:520px){.relic-collection{grid-template-columns:repeat(3,minmax(0,1fr))}.relic-card{min-height:82px}}
