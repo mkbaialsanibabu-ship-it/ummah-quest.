@@ -22,8 +22,8 @@ Open index.html in a browser, or serve the folder with any static web server. No
 ## Global Arena foundation
 - The Global Arena now has daily, weekly and all-time leaderboard views, plus a two-letter country filter.
 - `functions/api/arena/leaderboard.js` reads only verified score events from Neon Postgres. It never accepts score submissions from the browser.
-- `arena/schema.sql` defines the initial player and verified-score tables.
-- The leaderboard intentionally shows no sample players. It reports an unavailable state until the database is configured and the schema is applied.
+- `arena/schema.sql` defines the initial player and verified-score tables. These tables have been created and verified in the Neon project `ummah-quest-global-arena` (EU West 2).
+- The leaderboard intentionally shows no sample players. The API still needs the private `DATABASE_URL` secret configured in the Pages Functions environment before it can connect.
 - Secure player authentication, server-side challenge validation, tournament scheduling, and the score-submission workflow are still required before international competition can open.
 - Configure `DATABASE_URL` as a server-side Pages Function secret. Never put the database connection string in `app.js`, HTML, or other public files.
 
@@ -34,7 +34,7 @@ Questions include source/reference labels. Quran questions refer to surah/ayah l
 Progress is currently stored in the current browser using localStorage. It is not synced across devices or accounts.
 
 ## Roadmap
-1. Configure Neon Postgres securely and apply `arena/schema.sql`.
+1. Add the private Neon `DATABASE_URL` to the Pages Functions environment.
 2. Add secure player accounts and cloud-synced progress.
 3. Implement server-validated challenge attempts and anti-cheat controls.
 4. Open daily/weekly tournaments and country rankings after validation is complete.
