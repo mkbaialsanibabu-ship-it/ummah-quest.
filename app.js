@@ -105,11 +105,34 @@ function renderWorld(){
 
  $("worldHint").textContent=unlockedCount+" / "+worldPlaces.length+(lang==="ha"?" yankuna a buɗe":lang==="ar"?" مناطق مفتوحة":" regions open");
 }
+
+function openStoryScene(i){
+ const p=worldPlaces[i],stage=questStages[i],hero=heroDefs.find(h=>h.id===state.heroId)||heroDefs[0];
+ const dialogue={
+  ha:["Mu tafi tare! A kowace tasha za ka gano sabon darasi. Ka kula da tambayoyin, domin ilimi shi ne mafi kyawun taska.","Ka shirya? Mu fara wannan ƙalubalen cikin natsuwa da ƙoƙari."],
+  en:["Let us travel together! Every stop reveals a new lesson. Pay attention to each question—knowledge is the finest treasure.","Are you ready? Let us begin this challenge with patience and purpose."],
+  ar:["لننطلق معاً! في كل محطة ستكتشف درساً جديداً. انتبه إلى الأسئلة، فالعلم أعظم كنز.","هل أنت مستعد؟ لنبدأ هذا التحدي بالصبر والعزيمة."]
+ };
+ const lines=dialogue[lang]||dialogue.en;
+ $("sceneChapter").textContent="UMMAH QUEST / "+(i+1).toString().padStart(2,"0");
+ $("sceneTitle").textContent=worldText(p.name);
+ $("sceneSymbol").textContent=p.icon;
+ $("sceneGuideName").textContent=heroText(hero.name)+" · "+(lang==="ha"?"Jagora":lang==="ar"?"المرشد":"Guide");
+ $("sceneDialogue").textContent=lines[0];
+ $("sceneDescription").textContent=worldText(p.story)+" "+lines[1];
+ $("sceneReward").textContent="✦ +"+stage.reward+" XP";
+ $("sceneStart").textContent=lang==="ha"?"Fara ƙalubale →":lang==="ar"?"ابدأ التحدي ←":"Start challenge →";
+ $("storyScene").classList.remove("hidden");
+ $("sceneStart").onclick=()=>{$("storyScene").classList.add("hidden");startGame(stage.game,i)};
+}
+$("closeScene").addEventListener("click",()=>$("storyScene").classList.add("hidden"));
+$("storyScene").addEventListener("click",e=>{if(e.target===$("storyScene"))$("storyScene").classList.add("hidden")});
+
 function showWorldPlace(i){
  const p=worldPlaces[i],open=i===0||!!(state.questLevels[i-1]&&state.questLevels[i-1].done);if(!open)return;
  if(!state.worldVisits.includes(i)){state.worldVisits.push(i);save()}
  $("worldDetail").innerHTML='<strong>'+p.icon+" "+worldText(p.name)+'</strong><p>'+worldText(p.story)+'</p><button class="world-start" id="worldStart">'+(lang==="ha"?"Fara ƙalubale":lang==="ar"?"ابدأ التحدي":"Start challenge")+'</button>';
- $("worldStart").addEventListener("click",()=>startGame(questStages[i].game,i));
+ $("worldStart").addEventListener("click",()=>openStoryScene(i));
  renderWorld();
 }
 $("worldMap").addEventListener("click",e=>{const b=e.target.closest("[data-place]");if(b&&!b.disabled)showWorldPlace(+b.dataset.place)});
