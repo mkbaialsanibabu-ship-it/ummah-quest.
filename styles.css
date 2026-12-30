@@ -60,3 +60,9 @@
 @keyframes sceneOrbit{to{transform:rotate(360deg)}}
 @media(max-width:620px){.story-scene{grid-template-columns:1fr;max-height:92dvh;overflow:auto}.scene-art{min-height:165px;border-right:0;border-bottom:1px solid var(--line)}.scene-art:before{width:145px;height:145px}.scene-art:after{width:110px;height:110px}.scene-art span{font-size:70px}.scene-copy{padding:24px 20px 20px}.scene-copy h2{font-size:22px;margin-bottom:15px}.scene-actions{margin-top:18px}.scene-actions .primary-btn{padding:10px 12px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.scene-backdrop,.story-scene,.scene-art span,.scene-art:before,.scene-art:after{animation:none!important}}
+
+.voice-guide-btn{align-self:flex-start;margin-top:13px;border:1px solid #a8d8ad66;background:#a8d8ad14;color:var(--green);border-radius:10px;padding:10px 14px;font:800 11px "DM Sans";cursor:pointer;transition:background .2s,border-color .2s}
+.voice-guide-btn:hover{background:#a8d8ad25;border-color:#a8d8ad}
+.voice-guide-btn.speaking{background:#e5c47c20;border-color:#e5c47c88;color:var(--gold)}
+.voice-status{min-height:14px!important;margin:6px 0 0!important;font-size:9px!important;color:var(--muted)!important}
+[dir="rtl"] .voice-guide-btn{align-self:flex-end}
