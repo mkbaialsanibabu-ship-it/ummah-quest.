@@ -32,7 +32,7 @@ const defaultState={xp:0,completed:0,streak:0,lastDay:"",badges:[],sound:true};
 let state={...defaultState,...JSON.parse(localStorage.getItem("uq-progress")||"{}")};
 let lang="ha",current=[],index=0,score=0,selected=false,activeGame="",activeStage=-1,dailyDone=!!state.dailyDone;
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("uq-progress",JSON.stringify({...state,dailyDone}));renderStats();renderQuestMap();renderHeroes()}
+function save(){localStorage.setItem("uq-progress",JSON.stringify({...state,dailyDone}));renderStats();renderQuestMap();renderHeroes();renderWorld()}
 function t(k){return translations[lang][k]||translations.en[k]||k}
 function tr(obj){return obj[lang]||obj.en}
 function renderStats(){const level=Math.floor(state.xp/100)+1;$("headerXp").textContent=state.xp;$("statXp").textContent=state.xp;$("statLevel").textContent=level;$("statStreak").textContent=state.streak;$("levelName").textContent=translations[lang].levelNames[Math.min(level-1,4)];$("dailyProgress").style.width=dailyDone?"100%":"0%";$("dailyStatus").textContent=dailyDone?"1 / 1":"0 / 1";$("badgesRow").innerHTML=["✦","۞","☾","♜"].map((b,i)=>'<span class="badge-lock '+(state.badges.includes(i)?"unlocked":"")+'">'+b+'</span>').join("");}
@@ -60,6 +60,32 @@ function renderHeroes(){
 $("heroRoster").addEventListener("click",e=>{const b=e.target.closest("[data-hero]");if(!b||b.disabled)return;state.heroId=b.dataset.hero;save();renderHeroes()});
 $("rewardInventory").addEventListener("click",e=>{const b=e.target.closest("[data-item]");if(!b)return;const item=rewardDefs.find(x=>x.id===b.dataset.item);if(!item||state.xp<item.cost||state.items.includes(item.id))return;state.items.push(item.id);save();renderHeroes();showToast(lang==="ha"?"An buɗe sabon kayan lada!":lang==="ar"?"تم فتح مكافأة جديدة!":"New reward unlocked!")});
 
+
+const worldPlaces=[
+ {stage:0,icon:"🏘️",name:{ha:"Garin Ilimi",en:"Knowledge Village",ar:"قرية العلم"},story:{ha:"A nan Aminu zai koya maka muhimmancin neman ilimi da kyawawan halaye.",en:"Aminu introduces the value of seeking knowledge and good character here.",ar:"هنا يعرّفك أمين بأهمية طلب العلم وحسن الخلق."}},
+ {stage:1,icon:"🌳",name:{ha:"Lambun Alƙur'ani",en:"Quran Garden",ar:"حديقة القرآن"},story:{ha:"Ka binciki tambayoyi game da Alƙur'ani da karatunsa.",en:"Explore questions about the Quran and its recitation.",ar:"اكتشف أسئلة عن القرآن وتلاوته."}},
+ {stage:2,icon:"🕌",name:{ha:"Hanyar Ginshiƙai",en:"Pillars Path",ar:"طريق الأركان"},story:{ha:"Koyi ginshiƙan Musulunci da ma'anarsu a rayuwa.",en:"Learn the pillars of Islam and what they mean in daily life.",ar:"تعلّم أركان الإسلام ومعانيها في الحياة."}},
+ {stage:3,icon:"🏛️",name:{ha:"Tafarkin Tarihi",en:"History Trail",ar:"درب التاريخ"},story:{ha:"Ka gano darussa daga tarihin Musulunci.",en:"Discover lessons from Islamic history.",ar:"اكتشف دروساً من التاريخ الإسلامي."}},
+ {stage:4,icon:"📚",name:{ha:"Kasuwar Kalmomi",en:"Word Bazaar",ar:"سوق الكلمات"},story:{ha:"Ka koyi sababbin kalmomin Larabci da ma'anarsu.",en:"Learn new Arabic words and their meanings.",ar:"تعلّم كلمات عربية جديدة ومعانيها."}},
+ {stage:5,icon:"🏰",name:{ha:"Gidan Gwarzo",en:"Champion Citadel",ar:"قلعة الأبطال"},story:{ha:"Babban gwaji ne da zai haɗa ilimin da ka koya.",en:"The final trial brings together the knowledge you have learned.",ar:"اختبار نهائي يجمع المعارف التي تعلمتها."}}
+];
+state.worldVisits=state.worldVisits||[];
+function worldText(v){return v[lang]||v.en}
+function renderWorld(){
+ const root=$("worldMap");if(!root)return;
+ const unlockedCount=worldPlaces.filter(p=>p.stage===0||(state.questLevels[p.stage-1]&&state.questLevels[p.stage-1].done)).length;
+ root.innerHTML=worldPlaces.map(p=>{const open=p.stage===0||!!(state.questLevels[p.stage-1]&&state.questLevels[p.stage-1].done),visited=state.worldVisits.includes(p.stage),current=open&&!visited;return '<button class="world-stop '+(visited?"visited":"")+' '+(current?"current":"")+'" data-place="'+p.stage+'" '+(open?"":"disabled")+'><span class="place-icon">'+(open?p.icon:"🔒")+'</span><strong>'+worldText(p.name)+'</strong><small>'+(visited?(lang==="ha"?"An ziyarta":lang==="ar"?"تمت الزيارة":"Visited"):open?(lang==="ha"?"A buɗe":lang==="ar"?"مفتوح":"Open"):(lang==="ha"?"A kulle":lang==="ar"?"مغلق":"Locked"))+'</small></button>'}).join("");
+ $("worldHint").textContent=unlockedCount+" / "+worldPlaces.length+(lang==="ha"?" yankuna a buɗe":lang==="ar"?" مناطق مفتوحة":" regions open");
+}
+function showWorldPlace(i){
+ const p=worldPlaces[i],open=i===0||!!(state.questLevels[i-1]&&state.questLevels[i-1].done);if(!open)return;
+ if(!state.worldVisits.includes(i)){state.worldVisits.push(i);save()}
+ $("worldDetail").innerHTML='<strong>'+p.icon+" "+worldText(p.name)+'</strong><p>'+worldText(p.story)+'</p><button class="world-start" id="worldStart">'+(lang==="ha"?"Fara ƙalubale":lang==="ar"?"ابدأ التحدي":"Start challenge")+'</button>';
+ $("worldStart").addEventListener("click",()=>startGame(questStages[i].game,i));
+ renderWorld();
+}
+$("worldMap").addEventListener("click",e=>{const b=e.target.closest("[data-place]");if(b&&!b.disabled)showWorldPlace(+b.dataset.place)});
+
 const questStages=[
 {game:"knowledge",icon:"✦",title:"chapterOne",story:"chapterOneStory",reward:20},
 {game:"quran",icon:"۞",title:"chapterTwo",story:"chapterTwoStory",reward:30},
@@ -85,7 +111,7 @@ function showChapter(i){
  const btn=$("startChapter");if(btn)btn.addEventListener("click",()=>startGame(s.game,i));
 }
 $("questMap").addEventListener("click",e=>{const node=e.target.closest("[data-stage]");if(node&&!node.disabled)showChapter(+node.dataset.stage)});
-function applyLanguage(){renderHeroes();renderQuestMap();if($("questDetail"))showChapter(0);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);el.innerHTML=v});$("languageSelect").value=lang;renderStats()}
+function applyLanguage(){renderHeroes();renderWorld();renderQuestMap();if($("questDetail"))showChapter(0);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);el.innerHTML=v});$("languageSelect").value=lang;renderStats()}
 function showToast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
 function playTone(ok){if(!state.sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:220;g.gain.setValueAtTime(.06,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.start();o.stop(c.currentTime+.18)}catch(e){}}
 function startGame(game,stage=-1){activeGame=game;activeStage=stage;index=0;score=0;selected=false;if(game==="memory"){startMemory();return}current=[...(bank[game]||[])].sort(()=>Math.random()-.5).slice(0,Math.min(5,(bank[game]||[]).length));$("modalTitle").textContent=t(game);$("modalEyebrow").textContent="UMMAH QUEST / "+game.toUpperCase();$("gameModal").classList.remove("hidden");renderQuestion()}
@@ -100,4 +126,4 @@ $("closeModal").addEventListener("click",closeModal);$("gameModal").addEventList
 $("languageSelect").addEventListener("change",e=>{lang=e.target.value;applyLanguage()});
 $("soundToggle").addEventListener("click",()=>{state.sound=!state.sound;save();$("soundToggle").textContent=state.sound?"♫":"♪";showToast(t(state.sound?"soundOn":"soundOff"))});
 function updateStreak(){const today=new Date().toISOString().slice(0,10);if(state.lastDay!==today){const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);state.streak=state.lastDay===yesterday?state.streak+1:1;state.lastDay=today;save()}}
-updateStreak();applyLanguage();renderHeroes();showChapter(0);
+updateStreak();applyLanguage();renderHeroes();renderWorld();showChapter(0);
