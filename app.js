@@ -92,11 +92,12 @@ const worldPlaces=[
  {stage:5,icon:"🏰",name:{ha:"Gidan Gwarzo",en:"Champion Citadel",ar:"قلعة الأبطال"},story:{ha:"Babban gwaji ne da zai haɗa ilimin da ka koya.",en:"The final trial brings together the knowledge you have learned.",ar:"اختبار نهائي يجمع المعارف التي تعلمتها."}}
 ];
 state.worldVisits=state.worldVisits||[];
+state.hiddenTreasures=state.hiddenTreasures||[];
 function worldText(v){return v[lang]||v.en}
 function renderWorld(){
  const root=$("worldMap");if(!root)return;
  const unlockedCount=worldPlaces.filter(p=>p.stage===0||(state.questLevels[p.stage-1]&&state.questLevels[p.stage-1].done)).length;
- root.innerHTML=worldPlaces.map(p=>{const open=p.stage===0||!!(state.questLevels[p.stage-1]&&state.questLevels[p.stage-1].done),visited=state.worldVisits.includes(p.stage),current=open&&!visited;return '<button class="world-stop '+(visited?"visited":"")+' '+(current?"current":"")+'" data-place="'+p.stage+'" '+(open?"":"disabled")+'><span class="place-icon">'+(open?p.icon:"🔒")+'</span><strong>'+worldText(p.name)+'</strong><small>'+(visited?(lang==="ha"?"An ziyarta":lang==="ar"?"تمت الزيارة":"Visited"):open?(lang==="ha"?"A buɗe":lang==="ar"?"مفتوح":"Open"):(lang==="ha"?"A kulle":lang==="ar"?"مغلق":"Locked"))+'</small></button>'}).join("");
+ root.innerHTML='<svg class="world-route" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path d="M160 100 C270 35 390 35 500 100 S730 165 840 100 C930 175 930 225 840 300 S610 365 500 300 S270 235 160 300" /><path class="route-glow" d="M160 100 C270 35 390 35 500 100 S730 165 840 100 C930 175 930 225 840 300 S610 365 500 300 S270 235 160 300" /></svg>'+worldPlaces.map(p=>{const open=p.stage===0||!!(state.questLevels[p.stage-1]&&state.questLevels[p.stage-1].done),visited=state.worldVisits.includes(p.stage),current=open&&!visited;return '<button class="world-stop '+(visited?"visited":"")+' '+(current?"current":"")+'" data-place="'+p.stage+'" '+(open?"":"disabled")+'><span class="place-icon">'+(open?p.icon:"🔒")+'</span><strong>'+worldText(p.name)+'</strong><small>'+(visited?(lang==="ha"?"An ziyarta":lang==="ar"?"تمت الزيارة":"Visited"):open?(lang==="ha"?"A buɗe":lang==="ar"?"مفتوح":"Open"):(lang==="ha"?"A kulle":lang==="ar"?"مغلق":"Locked"))+'</small></button>'}).join("");
  const hero=heroDefs.find(h=>h.id===state.heroId)||heroDefs[0];
  let travelerStage=0;
  while(travelerStage<worldPlaces.length-1&&state.questLevels[travelerStage]&&state.questLevels[travelerStage].done)travelerStage++;
@@ -168,8 +169,12 @@ $("storyScene").addEventListener("click",e=>{if(e.target===$("storyScene")){stop
 function showWorldPlace(i){
  const p=worldPlaces[i],open=i===0||!!(state.questLevels[i-1]&&state.questLevels[i-1].done);if(!open)return;
  if(!state.worldVisits.includes(i)){state.worldVisits.push(i);save()}
- $("worldDetail").innerHTML='<strong>'+p.icon+" "+worldText(p.name)+'</strong><p>'+worldText(p.story)+'</p><button class="world-start" id="worldStart">'+(lang==="ha"?"Fara ƙalubale":lang==="ar"?"ابدأ التحدي":"Start challenge")+'</button>';
+ const found=state.hiddenTreasures.includes(i);
+ const treasureLabel=found?(lang==="ha"?"An samo taskar wannan wuri":lang==="ar"?"تم العثور على كنز هذا المكان":"Treasure discovered here"):(lang==="ha"?"Nemo taskar ɓoye · +15 XP":lang==="ar"?"اكتشف الكنز المخفي · +15":"Find hidden treasure · +15 XP");
+ $("worldDetail").innerHTML='<strong>'+p.icon+" "+worldText(p.name)+'</strong><p>'+worldText(p.story)+'</p><div class="world-detail-actions"><button class="world-start" id="worldStart">'+(lang==="ha"?"Fara ƙalubale":lang==="ar"?"ابدأ التحدي":"Start challenge")+'</button><button class="treasure-btn '+(found?"found":"")+'" id="findTreasure" '+(found?"disabled":"")+'><span>✧</span> '+treasureLabel+'</button></div>';
  $("worldStart").addEventListener("click",()=>openStoryScene(i));
+ const treasureButton=$("findTreasure");
+ if(!found)treasureButton.addEventListener("click",()=>{if(state.hiddenTreasures.includes(i))return;state.hiddenTreasures.push(i);state.xp+=15;save();showWorldPlace(i);showToast(lang==="ha"?"Ka gano taskar ɓoye! +15 XP":lang==="ar"?"اكتشفت الكنز! +15":"Hidden treasure found! +15 XP")});
  renderWorld();
 }
 $("worldMap").addEventListener("click",e=>{const b=e.target.closest("[data-place]");if(b&&!b.disabled)showWorldPlace(+b.dataset.place)});
