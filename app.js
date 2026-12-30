@@ -32,10 +32,33 @@ const defaultState={xp:0,completed:0,streak:0,lastDay:"",badges:[],sound:true};
 let state={...defaultState,...JSON.parse(localStorage.getItem("uq-progress")||"{}")};
 let lang="ha",current=[],index=0,score=0,selected=false,activeGame="",activeStage=-1,dailyDone=!!state.dailyDone;
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("uq-progress",JSON.stringify({...state,dailyDone}));renderStats();renderQuestMap()}
+function save(){localStorage.setItem("uq-progress",JSON.stringify({...state,dailyDone}));renderStats();renderQuestMap();renderHeroes()}
 function t(k){return translations[lang][k]||translations.en[k]||k}
 function tr(obj){return obj[lang]||obj.en}
 function renderStats(){const level=Math.floor(state.xp/100)+1;$("headerXp").textContent=state.xp;$("statXp").textContent=state.xp;$("statLevel").textContent=level;$("statStreak").textContent=state.streak;$("levelName").textContent=translations[lang].levelNames[Math.min(level-1,4)];$("dailyProgress").style.width=dailyDone?"100%":"0%";$("dailyStatus").textContent=dailyDone?"1 / 1":"0 / 1";$("badgesRow").innerHTML=["✦","۞","☾","♜"].map((b,i)=>'<span class="badge-lock '+(state.badges.includes(i)?"unlocked":"")+'">'+b+'</span>').join("");}
+
+
+const heroDefs=[
+ {id:"aminu",icon:"🧭",name:{ha:"Aminu",en:"Aminu",ar:"أمين"},role:{ha:"Jagoran ilimi",en:"Guide of knowledge",ar:"دليل المعرفة"},cost:0},
+ {id:"maryam",icon:"🌙",name:{ha:"Maryam",en:"Maryam",ar:"مريم"},role:{ha:"Mai binciken hikima",en:"Seeker of wisdom",ar:"باحثة عن الحكمة"},cost:150},
+ {id:"harith",icon:"🦅",name:{ha:"Harith",en:"Harith",ar:"حارث"},role:{ha:"Jarumin tafiya",en:"Quest champion",ar:"بطل الرحلة"},cost:400}
+];
+const rewardDefs=[
+ {id:"cloak",icon:"🧥",name:{ha:"Alkyabba",en:"Traveler cloak",ar:"عباءة المسافر"},cost:100},
+ {id:"lantern",icon:"🏮",name:{ha:"Fitilar ilimi",en:"Knowledge lantern",ar:"فانوس المعرفة"},cost:250},
+ {id:"compass",icon:"🧭",name:{ha:"Kibilar tafiya",en:"Quest compass",ar:"بوصلة الرحلة"},cost:500},
+ {id:"crown",icon:"👑",name:{ha:"Rawanin gwarzo",en:"Champion crown",ar:"تاج البطل"},cost:800}
+];
+state.heroId=state.heroId||"aminu";state.items=state.items||[];
+function heroText(v){return v[lang]||v.en}
+function renderHeroes(){
+ const roster=$("heroRoster"),inventory=$("rewardInventory");if(!roster||!inventory)return;
+ $("inventoryXp").textContent=state.xp+" XP";
+ roster.innerHTML=heroDefs.map(h=>{const open=state.xp>=h.cost,chosen=state.heroId===h.id;return '<button class="hero-choice '+(chosen?"selected":"")+'" data-hero="'+h.id+'" '+(open?"":"disabled")+'><span class="hero-portrait">'+h.icon+'</span><strong>'+heroText(h.name)+'</strong><small>'+heroText(h.role)+'</small><span class="hero-state">'+(chosen?(lang==="ha"?"AN ZAƁA":lang==="ar"?"محدد":"SELECTED"):open?(lang==="ha"?"A BUƊE":lang==="ar"?"مفتوح":"UNLOCKED"):"🔒 "+h.cost+" XP")+'</span></button>'}).join("");
+ inventory.innerHTML=rewardDefs.map(item=>{const open=state.xp>=item.cost,owned=state.items.includes(item.id);return '<div class="reward-item '+(open?"unlocked":"")+' '+(owned?"equipped":"")+'><span class="item-icon">'+item.icon+'</span><strong>'+heroText(item.name)+'</strong><small>'+(owned?(lang==="ha"?"An buɗe":lang==="ar"?"تم الفتح":"Unlocked"):item.cost+" XP")+'</small>'+(open&&!owned?'<button data-item="'+item.id+'">'+(lang==="ha"?"Buɗe":lang==="ar"?"افتح":"Unlock")+'</button>':owned?'<small>✓</small>':"")+'</div>'}).join("");
+}
+$("heroRoster").addEventListener("click",e=>{const b=e.target.closest("[data-hero]");if(!b||b.disabled)return;state.heroId=b.dataset.hero;save();renderHeroes()});
+$("rewardInventory").addEventListener("click",e=>{const b=e.target.closest("[data-item]");if(!b)return;const item=rewardDefs.find(x=>x.id===b.dataset.item);if(!item||state.xp<item.cost||state.items.includes(item.id))return;state.items.push(item.id);save();renderHeroes();showToast(lang==="ha"?"An buɗe sabon kayan lada!":lang==="ar"?"تم فتح مكافأة جديدة!":"New reward unlocked!")});
 
 const questStages=[
 {game:"knowledge",icon:"✦",title:"chapterOne",story:"chapterOneStory",reward:20},
@@ -62,7 +85,7 @@ function showChapter(i){
  const btn=$("startChapter");if(btn)btn.addEventListener("click",()=>startGame(s.game,i));
 }
 $("questMap").addEventListener("click",e=>{const node=e.target.closest("[data-stage]");if(node&&!node.disabled)showChapter(+node.dataset.stage)});
-function applyLanguage(){renderQuestMap();if($("questDetail"))showChapter(0);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);el.innerHTML=v});$("languageSelect").value=lang;renderStats()}
+function applyLanguage(){renderHeroes();renderQuestMap();if($("questDetail"))showChapter(0);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);el.innerHTML=v});$("languageSelect").value=lang;renderStats()}
 function showToast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
 function playTone(ok){if(!state.sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:220;g.gain.setValueAtTime(.06,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.start();o.stop(c.currentTime+.18)}catch(e){}}
 function startGame(game,stage=-1){activeGame=game;activeStage=stage;index=0;score=0;selected=false;if(game==="memory"){startMemory();return}current=[...(bank[game]||[])].sort(()=>Math.random()-.5).slice(0,Math.min(5,(bank[game]||[]).length));$("modalTitle").textContent=t(game);$("modalEyebrow").textContent="UMMAH QUEST / "+game.toUpperCase();$("gameModal").classList.remove("hidden");renderQuestion()}
@@ -77,4 +100,4 @@ $("closeModal").addEventListener("click",closeModal);$("gameModal").addEventList
 $("languageSelect").addEventListener("change",e=>{lang=e.target.value;applyLanguage()});
 $("soundToggle").addEventListener("click",()=>{state.sound=!state.sound;save();$("soundToggle").textContent=state.sound?"♫":"♪";showToast(t(state.sound?"soundOn":"soundOff"))});
 function updateStreak(){const today=new Date().toISOString().slice(0,10);if(state.lastDay!==today){const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);state.streak=state.lastDay===yesterday?state.streak+1:1;state.lastDay=today;save()}}
-updateStreak();applyLanguage();showChapter(0);
+updateStreak();applyLanguage();renderHeroes();showChapter(0);
