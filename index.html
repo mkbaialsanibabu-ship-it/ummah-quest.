@@ -66,6 +66,20 @@
     </section>
     <footer><span>UMMAH QUEST © 2026</span><span data-i18n="footerText">Ilmi mai amfani. Wasa mai ma'ana.</span><span>بِسْمِ اللَّهِ</span></footer>
   </main>
+
+  <div class="scene-backdrop hidden" id="storyScene" role="dialog" aria-modal="true" aria-labelledby="sceneTitle">
+    <section class="story-scene">
+      <button class="close-btn" id="closeScene" aria-label="Close">×</button>
+      <div class="scene-art" id="sceneArt"><span id="sceneSymbol">🏘️</span><i></i><b></b></div>
+      <div class="scene-copy">
+        <div class="eyebrow muted" id="sceneChapter">UMMAH QUEST / STORY</div>
+        <h2 id="sceneTitle">A new journey</h2>
+        <div class="guide-dialogue"><span class="scene-guide">A</span><div><strong id="sceneGuideName">Aminu</strong><p id="sceneDialogue"></p></div></div>
+        <p class="scene-description" id="sceneDescription"></p>
+        <div class="scene-actions"><span id="sceneReward">✦ XP awaits</span><button class="primary-btn" id="sceneStart">Start challenge →</button></div>
+      </div>
+    </section>
+  </div>
   <div class="modal-backdrop hidden" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <section class="game-modal"><button class="close-btn" id="closeModal" aria-label="Close">×</button><div class="eyebrow muted" id="modalEyebrow">QUEST / 01</div><h2 id="modalTitle">Quiz</h2><div class="quiz-progress"><span id="questionCount">1 / 5</span><div class="progress-track"><span id="questionProgress"></span></div></div><div id="quizContent"></div><div class="modal-footer"><span id="feedback" aria-live="polite"></span><button class="primary-btn" id="nextQuestion" disabled data-i18n="next">Na gaba →</button></div></section>
   </div>
