@@ -66,3 +66,26 @@
 .voice-guide-btn.speaking{background:#e5c47c20;border-color:#e5c47c88;color:var(--gold)}
 .voice-status{min-height:14px!important;margin:6px 0 0!important;font-size:9px!important;color:var(--muted)!important}
 [dir="rtl"] .voice-guide-btn{align-self:flex-end}
+
+
+/* Six distinct illustrated biomes for the Ummah Quest world */
+.world-stop{isolation:isolate;overflow:hidden;background-color:#102b27}
+.world-stop:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.9;transition:transform .35s ease}
+.world-stop:hover:before{transform:scale(1.12)}
+.world-stop[data-place="0"]:before{background:radial-gradient(ellipse at 50% 100%,#d8b86b88 0 13%,transparent 14%),linear-gradient(155deg,transparent 42%,#a5c78b55 43% 54%,transparent 55%),linear-gradient(180deg,#6d9f8877,#173d35)}
+.world-stop[data-place="1"]:before{background:radial-gradient(ellipse at 50% 90%,#8bd19a88 0 18%,transparent 19%),radial-gradient(ellipse at 20% 30%,#a7d88b88 0 9%,transparent 10%),radial-gradient(ellipse at 80% 25%,#a7d88b77 0 11%,transparent 12%),linear-gradient(160deg,#326f58,#12352e)}
+.world-stop[data-place="2"]:before{background:linear-gradient(90deg,transparent 35%,#d8c28a66 36% 64%,transparent 65%),linear-gradient(180deg,#6d9eaa77,#173a36 72%)}
+.world-stop[data-place="3"]:before{background:linear-gradient(90deg,transparent 12%,#c8a97866 13% 22%,transparent 23% 72%,#c8a97866 73% 82%,transparent 83%),linear-gradient(180deg,#819b9877,#263d36)}
+.world-stop[data-place="4"]:before{background:repeating-linear-gradient(135deg,#cba86a22 0 8px,transparent 8px 17px),radial-gradient(ellipse at 50% 100%,#c99a4e88,transparent 62%),linear-gradient(180deg,#8b805c,#294438)}
+.world-stop[data-place="5"]:before{background:linear-gradient(90deg,transparent 15%,#d9c48c77 16% 26%,transparent 27% 73%,#d9c48c77 74% 84%,transparent 85%),radial-gradient(ellipse at 50% 100%,#d8b76b66,transparent 60%),linear-gradient(180deg,#536e68,#172e2a)}
+.world-stop .place-icon{filter:drop-shadow(0 5px 8px #0009);font-size:27px}
+.world-stop strong,.world-stop small{position:relative;text-shadow:0 2px 6px #061512}
+.scene-art.region-art{background-size:cover;background-position:center}
+.scene-art.region-0{background:radial-gradient(ellipse at 50% 82%,#d5b66b66 0 8%,transparent 9%),linear-gradient(155deg,transparent 48%,#9ab98555 49% 63%,transparent 64%),linear-gradient(180deg,#648f7e,#173b32 76%)}
+.scene-art.region-1{background:radial-gradient(ellipse at 50% 70%,#b2d18b55 0 25%,transparent 26%),radial-gradient(circle at 18% 25%,#a4d28b88 0 8%,transparent 9%),radial-gradient(circle at 82% 30%,#a4d28b88 0 10%,transparent 11%),linear-gradient(180deg,#4c8764,#102d27)}
+.scene-art.region-2{background:linear-gradient(90deg,transparent 28%,#d9c28a66 29% 71%,transparent 72%),radial-gradient(ellipse at 50% 100%,#e0c78c44,transparent 58%),linear-gradient(180deg,#729ca0,#173a35)}
+.scene-art.region-3{background:linear-gradient(90deg,transparent 12%,#c6a87977 13% 22%,transparent 23% 77%,#c6a87977 78% 87%,transparent 88%),linear-gradient(180deg,#879d91,#263d35)}
+.scene-art.region-4{background:repeating-linear-gradient(135deg,#e2c17a18 0 9px,transparent 9px 20px),radial-gradient(ellipse at 50% 100%,#d5a45688,transparent 58%),linear-gradient(180deg,#a18a5e,#294538)}
+.scene-art.region-5{background:linear-gradient(90deg,transparent 10%,#e0ca9277 11% 27%,transparent 28% 72%,#e0ca9277 73% 89%,transparent 90%),radial-gradient(ellipse at 50% 100%,#e5c47c66,transparent 62%),linear-gradient(180deg,#617f78,#142e29)}
+.scene-art.region-art span{font-size:112px;filter:drop-shadow(0 16px 24px #0009)}
+@media(max-width:520px){.world-stop .place-icon{font-size:23px}.scene-art.region-art{min-height:210px}}
