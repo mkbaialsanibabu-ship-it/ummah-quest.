@@ -148,6 +148,7 @@ function openStoryScene(i){
   ar:["لننطلق معاً! في كل محطة ستكتشف درساً جديداً. انتبه إلى الأسئلة، فالعلم أعظم كنز.","هل أنت مستعد؟ لنبدأ هذا التحدي بالصبر والعزيمة."]
  };
  const lines=dialogue[lang]||dialogue.en;
+ $("sceneArt").className="scene-art region-art region-"+i;
  $("sceneChapter").textContent="UMMAH QUEST / "+(i+1).toString().padStart(2,"0");
  $("sceneTitle").textContent=worldText(p.name);
  $("sceneSymbol").textContent=p.icon;
