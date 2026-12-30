@@ -21,3 +21,14 @@
 .relic-card strong{font-size:8px;line-height:1.35}
 .relic-card small{font-size:7px;color:var(--muted);line-height:1.3}
 @media(max-width:520px){.relic-collection{grid-template-columns:repeat(3,minmax(0,1fr))}.relic-card{min-height:82px}}
+
+/* Animated player marker travelling between unlocked regions */
+.world-map{min-height:258px}
+.traveler-marker{position:absolute;z-index:3;left:var(--travel-x);top:var(--travel-y);transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e8d49b,#8dbb91);border:3px solid #f2dfaa;box-shadow:0 0 0 5px #e8d49b22,0 8px 20px #0008;font-size:25px;pointer-events:none;animation:travelerFloat 2.2s ease-in-out infinite;transition:left .8s cubic-bezier(.2,.8,.2,1),top .8s cubic-bezier(.2,.8,.2,1)}
+.traveler-marker span{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:20px;background:#071b1a;color:#f3e5bd;font-size:8px;font-weight:800;white-space:nowrap;border:1px solid #e5c47c66}
+@keyframes travelerFloat{0%,100%{margin-top:0;box-shadow:0 0 0 5px #e8d49b22,0 8px 20px #0008}50%{margin-top:-7px;box-shadow:0 0 0 9px #e8d49b11,0 12px 24px #0009}}
+.hero-portrait{position:relative;overflow:hidden;box-shadow:inset 0 -8px 12px #10251f33,0 4px 12px #0003}
+.hero-choice.selected .hero-portrait{animation:heroGlow 2.5s ease-in-out infinite}
+@keyframes heroGlow{0%,100%{box-shadow:0 0 0 0 #e5c47c22}50%{box-shadow:0 0 0 7px #e5c47c16}}
+@media(prefers-reduced-motion:reduce){.traveler-marker,.hero-choice.selected .hero-portrait{animation:none}.traveler-marker{transition:none}}
+@media(max-width:520px){.world-map{min-height:224px}.traveler-marker{width:40px;height:40px;font-size:21px}}
