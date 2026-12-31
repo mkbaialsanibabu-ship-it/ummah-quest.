@@ -261,3 +261,103 @@ $("languageSelect").addEventListener("change",e=>{stopGuideVoice();lang=e.target
 $("soundToggle").addEventListener("click",()=>{state.sound=!state.sound;save();$("soundToggle").textContent=state.sound?"♫":"♪";showToast(t(state.sound?"soundOn":"soundOff"))});
 function updateStreak(){const today=new Date().toISOString().slice(0,10);if(state.lastDay!==today){const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);state.streak=state.lastDay===yesterday?state.streak+1:1;state.lastDay=today;save()}}
 updateStreak();applyLanguage();renderHeroes();renderWorld();renderRelics();showChapter(0);
+
+// Global Arena player session and server-verified challenge flow.
+let arenaPlayer = null;
+let arenaAttempt = null;
+const arenaAnswers = new Map();
+const arenaUiText = {
+  en:{title:"Enter the Global Arena",hint:"Create a guest player profile to compete. Your answers are checked by the server.",name:"Player name",country:"Country code",create:"Create player",start:"Start daily challenge",signout:"Sign out",signed:"Signed in as",loading:"Please wait…",registerOk:"Your player profile is ready. Start a challenge when you're ready.",registerError:"Could not create your player. Check the details and try again.",challengeError:"Could not load a challenge. Please try again.",choose:"Choose one answer for every question.",submit:"Submit answers",submitting:"Checking answers…",result:"Challenge verified",correct:"correct",points:"XP earned",signedOut:"You have signed out.",needPlayer:"Create a player profile before starting.",expired:"This challenge expired or was already submitted. Start a new one.",invalid:"Please answer all five questions.",offline:"Arena service is temporarily unavailable.",progress:"5 questions · up to 100 XP",question:"Question"},
+  ar:{title:"ادخل الساحة العالمية",hint:"أنشئ ملف لاعب ضيف للمنافسة. يتحقق الخادم من إجاباتك.",name:"اسم اللاعب",country:"رمز الدولة",create:"إنشاء لاعب",start:"ابدأ تحدي اليوم",signout:"تسجيل الخروج",signed:"تم تسجيل الدخول باسم",loading:"يرجى الانتظار…",registerOk:"ملف اللاعب جاهز. ابدأ التحدي عندما تكون مستعداً.",registerError:"تعذر إنشاء اللاعب. تحقق من البيانات وحاول مجدداً.",challengeError:"تعذر تحميل التحدي. حاول مجدداً.",choose:"اختر إجابة لكل سؤال.",submit:"إرسال الإجابات",submitting:"جارٍ التحقق من الإجابات…",result:"تم التحقق من التحدي",correct:"صحيحة",points:"نقطة مكتسبة",signedOut:"تم تسجيل الخروج.",needPlayer:"أنشئ ملف لاعب قبل بدء التحدي.",expired:"انتهى التحدي أو تم إرساله مسبقاً. ابدأ تحدياً جديداً.",invalid:"أجب عن الأسئلة الخمسة كلها.",offline:"خدمة الساحة غير متاحة مؤقتاً.",progress:"٥ أسئلة · حتى ١٠٠ نقطة",question:"السؤال"}
+};
+function arenaUi(key){const language=lang==="ar"?"ar":"en";return arenaUiText[language][key]||arenaUiText.en[key]||key;}
+function renderArenaAccountLanguage(){
+  $("arenaAccountTitle").textContent=arenaUi("title");
+  $("arenaAccountHint").textContent=arenaUi("hint");
+  $("arenaNameLabel").textContent=arenaUi("name");
+  $("arenaCountryCodeLabel").textContent=arenaUi("country");
+  $("arenaRegisterButton").textContent=arenaUi("create");
+  $("arenaStartChallenge").textContent=arenaUi("start");
+  $("arenaSignOut").textContent=arenaUi("signout");
+  $("arenaSubmitChallenge").textContent=arenaUi("submit");
+  $("arenaChallengeProgress").textContent=arenaUi("progress");
+}
+function renderArenaPlayer(player){
+  arenaPlayer=player;
+  $("arenaRegisterForm").hidden=!!player;
+  $("arenaPlayerPanel").hidden=!player;
+  $("arenaSignedInName").textContent=player?player.display_name:"";
+  $("arenaSignedInCountry").textContent=player?player.country_code:"";
+  $("arenaAccountMessage").textContent=player?arenaUi("signed")+": "+player.display_name:"";
+}
+async function arenaRequest(path,options={}){
+  const response=await fetch(path,{...options,headers:{"accept":"application/json",...(options.body?{"content-type":"application/json"}:{}),...(options.headers||{})}});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok){const error=new Error(payload.code||"request_failed");error.status=response.status;throw error;}
+  return payload;
+}
+async function loadArenaPlayer(){
+  try{const result=await arenaRequest("/api/arena/me");renderArenaPlayer(result.authenticated?result.player:null);}
+  catch{renderArenaPlayer(null);}
+}
+$("arenaRegisterForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("arenaRegisterButton");
+  const displayName=$("arenaPlayerName").value.trim();
+  const countryCode=$("arenaPlayerCountry").value.trim().toUpperCase();
+  button.disabled=true;button.textContent=arenaUi("loading");
+  $("arenaAccountMessage").textContent="";
+  try{
+    const result=await arenaRequest("/api/arena/register",{method:"POST",body:JSON.stringify({displayName,countryCode})});
+    renderArenaPlayer(result.player);
+    $("arenaAccountMessage").textContent=arenaUi("registerOk");
+    loadArenaLeaderboard();
+  }catch(error){$("arenaAccountMessage").textContent=error.status===503?arenaUi("offline"):arenaUi("registerError");}
+  finally{button.disabled=false;button.textContent=arenaUi("create");}
+});
+$("arenaStartChallenge").addEventListener("click",async()=>{
+  if(!arenaPlayer){$("arenaAccountMessage").textContent=arenaUi("needPlayer");return;}
+  const button=$("arenaStartChallenge");button.disabled=true;button.textContent=arenaUi("loading");
+  $("arenaChallengeMessage").textContent="";
+  try{
+    const result=await arenaRequest("/api/arena/challenge",{method:"POST",body:JSON.stringify({language:lang==="ar"?"ar":"en"})});
+    arenaAttempt=result.attemptId;arenaAnswers.clear();
+    $("arenaChallengeTitle").textContent=arenaPeriod==="weekly"?"Weekly League":"Daily Sprint";
+    $("arenaChallengeQuestions").innerHTML=result.questions.map((q,index)=>'<article class="arena-question" data-question="'+arenaEscape(q.id)+'"><p class="arena-question-title">'+(index+1)+'. '+arenaEscape(q.question)+'</p><div class="arena-answer-list">'+q.choices.map(choice=>'<button type="button" class="arena-answer" data-question-id="'+arenaEscape(q.id)+'" data-choice-id="'+arenaEscape(choice.id)+'">'+arenaEscape(choice.text)+'</button>').join("")+'</div><p class="arena-question-ref">'+arenaEscape(q.reference)+'</p></article>').join("");
+    $("arenaChallengePanel").hidden=false;
+    $("arenaSubmitChallenge").disabled=true;
+    $("arenaChallengeMessage").textContent=arenaUi("choose");
+    $("arenaChallengePanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){$("arenaAccountMessage").textContent=error.status===401?arenaUi("needPlayer"):arenaUi("challengeError");}
+  finally{button.disabled=false;button.textContent=arenaUi("start");}
+});
+$("arenaChallengeQuestions").addEventListener("click",event=>{
+  const button=event.target.closest("[data-question-id][data-choice-id]");
+  if(!button)return;
+  const questionId=button.dataset.questionId;
+  arenaAnswers.set(questionId,button.dataset.choiceId);
+  button.closest(".arena-question").querySelectorAll(".arena-answer").forEach(item=>item.classList.toggle("selected",item===button));
+  $("arenaSubmitChallenge").disabled=arenaAnswers.size!==5;
+});
+$("arenaSubmitChallenge").addEventListener("click",async()=>{
+  if(!arenaAttempt||arenaAnswers.size!==5){$("arenaChallengeMessage").textContent=arenaUi("invalid");return;}
+  const button=$("arenaSubmitChallenge");button.disabled=true;button.textContent=arenaUi("submitting");
+  const answers=Array.from(arenaAnswers,([questionId,choiceId])=>({questionId,choiceId}));
+  try{
+    const result=await arenaRequest("/api/arena/submit",{method:"POST",body:JSON.stringify({attemptId:arenaAttempt,answers})});
+    $("arenaChallengeMessage").textContent=arenaUi("result")+": "+result.correct+"/5 "+arenaUi("correct")+" · "+result.points+" "+arenaUi("points");
+    $("arenaChallengeQuestions").querySelectorAll(".arena-answer").forEach(item=>item.disabled=true);
+    arenaAttempt=null;arenaAnswers.clear();
+    loadArenaLeaderboard();
+  }catch(error){
+    $("arenaChallengeMessage").textContent=error.status===409?arenaUi("expired"):arenaUi("offline");
+    button.disabled=false;
+  }finally{button.textContent=arenaUi("submit");}
+});
+$("arenaSignOut").addEventListener("click",async()=>{
+  try{await arenaRequest("/api/arena/me",{method:"DELETE"});renderArenaPlayer(null);$("arenaChallengePanel").hidden=true;$("arenaAccountMessage").textContent=arenaUi("signedOut");}
+  catch{$("arenaAccountMessage").textContent=arenaUi("offline");}
+});
+$("languageSelect").addEventListener("change",renderArenaAccountLanguage);
+renderArenaAccountLanguage();
+loadArenaPlayer();
