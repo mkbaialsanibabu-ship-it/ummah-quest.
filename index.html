@@ -15,14 +15,14 @@
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="UMMAH QUEST home"><span class="brand-mark">UQ</span><span>UMMAH <b>QUEST</b><small>LEARN · PLAY · GROW</small></span></a>
-    <div class="top-actions">
+    <div class="top-actions"><button class="home-nav-btn" id="homeNav" type="button" aria-label="Back to home">← <span id="homeNavText">Home</span></button>
       <div class="xp-pill"><span>✦</span><b id="headerXp">0</b><small>XP</small></div>
       <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Sound">♫</button>
       <select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option></select>
     </div>
   </header>
   <main class="shell">
-    <section class="hero">
+    <section class="hero" data-page="home">
       <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span><span data-i18n="welcomeEyebrow">ILIMI CIKIN WASA</span></div>
         <h1 data-i18n="heroTitle">Ka koyi. Ka taka. <em>Ka bunƙasa.</em></h1>
         <p data-i18n="heroText">Tafiya mai cike da ƙalubale don ƙara ilimin Musulunci — a hankali, cikin nishaɗi.</p>
@@ -30,21 +30,25 @@
       </div>
       <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="moon">☾</div><div class="star star-a">✦</div><div class="star star-b">✧</div><div class="art-caption">بِسْمِ اللَّهِ</div></div>
     </section>
-    <section class="stats-grid" aria-label="Player progress">
+    <section class="stats-grid" data-page="home" aria-label="Player progress">
       <article class="stat-card"><span class="stat-icon green">✦</span><div><small data-i18n="totalXp">Jimillar maki</small><strong id="statXp">0</strong></div><span class="stat-foot">XP</span></article>
       <article class="stat-card"><span class="stat-icon gold">♜</span><div><small data-i18n="level">Mataki</small><strong id="statLevel">1</strong></div><span class="stat-foot" id="levelName">Beginner</span></article>
       <article class="stat-card"><span class="stat-icon blue">♧</span><div><small data-i18n="streak">Kwanakin jere</small><strong id="statStreak">0</strong></div><span class="stat-foot" data-i18n="days">days</span></article>
     </section>
-    <section class="section-heading"><div><div class="eyebrow muted" data-i18n="choosePath">KA ZAƁI HANYARKA</div><h2 data-i18n="adventures">Fara kasada</h2></div><span class="section-note" data-i18n="pickChallenge">Zaɓi ƙalubale ka fara samun maki</span></section>
-    <section class="game-grid" id="gameGrid">
+    <section class="section-heading" data-page="home"><div><div class="eyebrow muted" data-i18n="choosePath">KA ZAƁI HANYARKA</div><h2 data-i18n="adventures">Fara kasada</h2></div><span class="section-note" data-i18n="pickChallenge">Zaɓi ƙalubale ka fara samun maki</span></section>
+    <section class="game-grid" id="gameGrid" data-page="home">
       <button class="game-card featured" data-game="quran"><span class="game-number">01 / QURAN</span><span class="game-symbol">۞</span><span class="game-title" data-i18n="quranTitle">Tafiyar Alƙur'ani</span><span class="game-desc" data-i18n="quranDesc">Tambayoyi kan surori da ayoyi.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
       <button class="game-card" data-game="knowledge"><span class="game-number">02 / DEEN</span><span class="game-symbol">☪</span><span class="game-title" data-i18n="knowledgeTitle">Ilimin Musulunci</span><span class="game-desc" data-i18n="knowledgeDesc">Ka gwada iliminka na asali.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
       <button class="game-card" data-game="history"><span class="game-number">03 / HISTORY</span><span class="game-symbol">⌂</span><span class="game-title" data-i18n="historyTitle">Tarihin Musulunci</span><span class="game-desc" data-i18n="historyDesc">Koyi darussa daga tarihi.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
       <button class="game-card" data-game="arabic"><span class="game-number">04 / LANGUAGE</span><span class="game-symbol arabic-symbol">ض</span><span class="game-title" data-i18n="arabicTitle">Gwanin Larabci</span><span class="game-desc" data-i18n="arabicDesc">Kalmomi da ma'anoninsu.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
       <button class="game-card" data-game="memory"><span class="game-number">05 / BRAIN</span><span class="game-symbol">▦</span><span class="game-title" data-i18n="memoryTitle">Ƙwaƙwalwa</span><span class="game-desc" data-i18n="memoryDesc">Haɗa kalma da ma'anarta.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
       <button class="game-card arena-card" type="button" data-open-arena><span class="game-number">06 / GLOBAL</span><span class="game-symbol">◎</span><span class="game-title" data-i18n="arenaTitle">Global Arena</span><span class="game-desc" data-i18n="arenaDesc">Compete with players worldwide.</span><span class="coming-soon" data-i18n="comingSoon">OPEN ARENA</span></button>
+      <button class="game-card utility-card" type="button" data-page-link="journey"><span class="game-number">07 / JOURNEY</span><span class="game-symbol">🗺</span><span class="game-title">Quest Map</span><span class="game-desc">Your chapters and story progress.</span><span class="game-bottom"><span>Explore</span><b>↗</b></span></button>
+      <button class="game-card utility-card" type="button" data-page-link="world"><span class="game-number">08 / WORLD</span><span class="game-symbol">🌍</span><span class="game-title">World Explorer</span><span class="game-desc">Discover new regions and challenges.</span><span class="game-bottom"><span>Explore</span><b>↗</b></span></button>
+      <button class="game-card utility-card" type="button" data-page-link="heroes"><span class="game-number">09 / HEROES</span><span class="game-symbol">🏅</span><span class="game-title">Heroes & Rewards</span><span class="game-desc">Choose heroes and collect rewards.</span><span class="game-bottom"><span>Explore</span><b>↗</b></span></button>
+      <button class="game-card utility-card" type="button" data-page-link="progress"><span class="game-number">10 / PROGRESS</span><span class="game-symbol">✦</span><span class="game-title">Daily & Achievements</span><span class="game-desc">Track your daily quest and badges.</span><span class="game-bottom"><span>View progress</span><b>↗</b></span></button>
     </section>
-    <section class="arena-section panel" id="globalArena" aria-labelledby="arenaHeading">
+    <section class="arena-section panel" data-page="arena" id="globalArena" aria-labelledby="arenaHeading">
       <div class="section-heading"><div><div class="eyebrow muted" id="arenaEyebrow">INTERNATIONAL COMPETITION</div><h2 id="arenaHeading">Global Arena</h2></div><span class="section-note" id="arenaSubtitle">A fair place to compete and represent your country</span></div>
       <div class="arena-feature-grid">
         <article class="arena-feature"><span>⚡</span><strong id="arenaDailyTitle">Daily Sprint</strong><small id="arenaDailyDesc">Fast daily knowledge challenges</small></article>
@@ -92,15 +96,15 @@
       </div>
       <p class="arena-integrity" id="arenaIntegrity">Only verified competition scores belong on this leaderboard. No sample players or invented rankings are shown.</p>
     </section>
-    <section class="quest-section"><div class="section-heading"><div><div class="eyebrow muted" data-i18n="journeyLabel">HANYAR CI GABA</div><h2 data-i18n="journeyTitle">Taswirar Tafiya</h2></div><span class="section-note" data-i18n="journeyHint">Buɗe mataki ta hanyar kammala wasa</span></div><div class="adventure-guide"><div class="guide-avatar">A</div><div><strong data-i18n="guideName">Aminu, Jagoran Tafiya</strong><p data-i18n="guideIntro">Ka kammala matakai, ka koyi darussa, ka tara taurari.</p></div></div><div class="quest-map" id="questMap" aria-live="polite"></div><div class="quest-detail" id="questDetail" aria-live="polite"></div></section>
+    <section class="quest-section" data-page="journey"><div class="section-heading"><div><div class="eyebrow muted" data-i18n="journeyLabel">HANYAR CI GABA</div><h2 data-i18n="journeyTitle">Taswirar Tafiya</h2></div><span class="section-note" data-i18n="journeyHint">Buɗe mataki ta hanyar kammala wasa</span></div><div class="adventure-guide"><div class="guide-avatar">A</div><div><strong data-i18n="guideName">Aminu, Jagoran Tafiya</strong><p data-i18n="guideIntro">Ka kammala matakai, ka koyi darussa, ka tara taurari.</p></div></div><div class="quest-map" id="questMap" aria-live="polite"></div><div class="quest-detail" id="questDetail" aria-live="polite"></div></section>
 
 
-    <section class="world-section panel">
+    <section class="world-section panel" data-page="world">
       <div class="section-heading"><div><div class="eyebrow muted" id="worldEyebrow">DUNIYAR UMMAH QUEST</div><h2 id="worldHeading">Binciki sabbin wurare</h2></div><span class="section-note" id="worldHint">Kammala matakai domin buɗe yankuna</span></div>
       <div class="world-map" id="worldMap" aria-live="polite"></div>
       <div class="world-detail" id="worldDetail" aria-live="polite"><strong id="worldWelcome">Zaɓi wuri a taswira</strong><p id="worldWelcomeText">Kowane yanki yana da sabon ilimi da ƙalubale.</p></div>
     </section>
-    <section class="hero-lab panel">
+    <section class="hero-lab panel" data-page="heroes">
       <div class="section-heading"><div><div class="eyebrow muted" id="heroEyebrow">JARUMAI DA KAYAN LADA</div><h2 id="heroHeading">Zaɓi jaruminka</h2></div><span class="section-note" id="heroHint">Tara XP domin buɗe sababbin abubuwa</span></div>
       <div class="hero-roster" id="heroRoster"></div>
       <div class="inventory-heading"><strong id="inventoryTitle">Kayan lada</strong><span id="inventoryXp">0 XP</span></div>
@@ -108,7 +112,7 @@
       <div class="relic-heading"><strong id="relicTitle">Taskokin tafiya</strong><span id="relicCount">0 / 6</span></div>
       <div class="relic-collection" id="relicCollection" aria-live="polite"></div>
     </section>
-    <section class="lower-grid">
+    <section class="lower-grid" data-page="progress">
       <article class="panel daily-panel"><div class="panel-top"><div><div class="eyebrow muted" data-i18n="today">NA YAU</div><h3 data-i18n="dailyTitle">Ƙalubalen yau</h3></div><span class="daily-icon">✧</span></div><p data-i18n="dailyText">Kammala wasa guda domin samun ƙarin maki.</p><div class="progress-track"><span id="dailyProgress"></span></div><div class="progress-label"><span id="dailyStatus">0 / 1</span><b>+30 XP</b></div></article>
       <article class="panel badge-panel"><div class="panel-top"><div><div class="eyebrow muted" data-i18n="achievements">NASARORI</div><h3 data-i18n="yourBadges">Lambobin yabo</h3></div><span class="daily-icon">♛</span></div><div class="badges-row" id="badgesRow"><span class="badge-lock">✦</span><span class="badge-lock">۞</span><span class="badge-lock">☾</span><span class="badge-lock">♜</span></div><p class="badge-hint" data-i18n="badgeHint">Ka yi wasa domin buɗe lambobin yabo.</p></article>
     </section>
