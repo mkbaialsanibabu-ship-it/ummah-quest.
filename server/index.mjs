@@ -20,6 +20,9 @@ class RaceRoom extends Room {
     this.onMessage("advance", async (client, message) => {
       const player = this.players.get(client.auth.userId);
       if (!player || this.status !== "running") return;
+      const now = Date.now();
+      if (player.lastAdvanceAt && now - player.lastAdvanceAt < 500) return;
+      player.lastAdvanceAt = now;
       const meters = Math.max(0, Math.min(TRACK_METERS, Math.floor(Number(message?.meters) || 0)));
       player.meters = Math.max(player.meters, Math.min(meters, player.meters + 360));
       if (player.meters >= TRACK_METERS) player.finishedAt = Date.now();
