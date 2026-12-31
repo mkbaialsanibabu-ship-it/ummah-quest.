@@ -234,6 +234,7 @@ function renderArenaLanguage(){
 }
 function arenaEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 async function loadArenaLeaderboard(){
+ loadArenaNations();
  const status=$("arenaStatus"),list=$("arenaLeaderboard"),country=$("arenaCountryFilter").value.trim().toUpperCase();
  if(country&&!/^[A-Z]{2}$/.test(country)){status.textContent=lang==="ar"?"أدخل رمز دولة من حرفين مثل NG.":"Enter a valid two-letter country code, such as NG.";list.innerHTML="";return;}
  status.textContent=arenaText("loading");list.innerHTML="";
@@ -361,3 +362,20 @@ $("arenaSignOut").addEventListener("click",async()=>{
 $("languageSelect").addEventListener("change",renderArenaAccountLanguage);
 renderArenaAccountLanguage();
 loadArenaPlayer();
+
+
+async function loadArenaNations(){
+ const status=$("nationsStatus"),list=$("nationsLeaderboard");
+ if(!status||!list)return;
+ status.textContent=lang==="ar"?"جارٍ تحميل ترتيب الدول…":"Loading country rankings…";
+ list.innerHTML="";
+ try{
+  const response=await fetch("/api/arena/nations?period="+encodeURIComponent(arenaPeriod),{headers:{accept:"application/json"}});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error("nations_unavailable");
+  const rows=Array.isArray(payload.rows)?payload.rows:[];
+  if(!rows.length){status.textContent=lang==="ar"?"لا توجد نقاط دول موثقة بعد.":"No verified country points yet. Complete a Daily Sprint to represent your country.";return;}
+  status.textContent="";
+  list.innerHTML=rows.map((row,index)=>'<div class="nation-row"><b class="nation-rank">#'+(index+1)+'</b><span class="nation-code">'+arenaEscape(row.country_code)+'</span><span class="nation-players">'+arenaEscape(row.players)+' '+(lang==="ar"?"لاعب":"players")+'</span><strong class="nation-points">'+arenaEscape(row.points)+' XP</strong></div>').join("");
+ }catch(error){status.textContent=lang==="ar"?"تعذر تحميل ترتيب الدول.":"Country rankings are temporarily unavailable.";}
+}
