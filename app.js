@@ -501,14 +501,6 @@ async function startSpeedRace(){
  $("raceFeedback").textContent=raceText("matching");
  $("raceAnswers").innerHTML="";
  try{
-  const meResponse=await fetch("/api/arena/me",{credentials:"same-origin"});
-  const meData=await meResponse.json();
-  if(!meData.authenticated){
-   $("raceFeedback").textContent=raceText("needProfile");
-   navigatePage("arena");
-   $("arenaAccountMessage").textContent=raceText("needProfile");
-   return;
-  }
   const data=await raceRequest("join");
   raceMatch=data.match;
   const pool=[...bank.quran,...quranAdvancedBank].sort(()=>Math.random()-.5);
