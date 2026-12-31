@@ -733,3 +733,85 @@ footer{color:#71877e;border-color:#dce9e3}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Dedicated screen refinement: clear focus, comfortable spacing and mobile-first layouts */
+body[data-page="arena"] .shell,
+body[data-page="journey"] .shell,
+body[data-page="world"] .shell,
+body[data-page="heroes"] .shell,
+body[data-page="progress"] .shell{
+ width:min(1120px,100%);min-height:calc(100dvh - 86px);
+ margin-inline:auto;padding-top:30px;
+}
+body[data-page="arena"] .arena-section,
+body[data-page="journey"] .quest-section,
+body[data-page="world"] .world-section,
+body[data-page="heroes"] .hero-lab,
+body[data-page="progress"] .lower-grid{
+ width:100%;margin:0 auto;
+}
+body[data-page="arena"] .section-heading,
+body[data-page="journey"] .section-heading,
+body[data-page="world"] .section-heading,
+body[data-page="heroes"] .section-heading{
+ display:flex;align-items:end;justify-content:space-between;
+ gap:18px;padding-bottom:18px;margin:0 0 20px;
+ border-bottom:1px solid #d8e9df;
+}
+body[data-page="arena"] .section-heading h2,
+body[data-page="journey"] .section-heading h2,
+body[data-page="world"] .section-heading h2,
+body[data-page="heroes"] .section-heading h2{font-size:clamp(25px,3.5vw,34px);letter-spacing:-.6px}
+body[data-page="arena"] .arena-feature-grid{gap:14px;margin:18px 0}
+body[data-page="arena"] .arena-feature{min-height:112px;padding:18px}
+body[data-page="arena"] .arena-account,
+body[data-page="arena"] .arena-challenge{margin:18px 0;padding:20px}
+body[data-page="arena"] .arena-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+body[data-page="arena"] .arena-board,
+body[data-page="arena"] .nations-board{padding:18px;margin-top:14px}
+body[data-page="journey"] .adventure-guide{margin:16px 0 20px}
+body[data-page="journey"] .quest-map{gap:14px}
+body[data-page="journey"] .quest-detail{margin-top:18px;padding:20px}
+body[data-page="world"] .world-map{min-height:340px;margin-top:18px}
+body[data-page="world"] .world-detail{margin-top:18px;padding:20px}
+body[data-page="heroes"] .hero-roster{gap:14px;margin:18px 0}
+body[data-page="heroes"] .inventory-heading,
+body[data-page="heroes"] .relic-heading{margin:26px 0 12px}
+body[data-page="heroes"] .reward-inventory,
+body[data-page="heroes"] .relic-collection{gap:12px}
+body[data-page="progress"] .lower-grid{gap:18px;align-items:stretch}
+body[data-page="progress"] .daily-panel,
+body[data-page="progress"] .badge-panel{min-height:220px;padding:24px}
+body[data-page="game"] .game-modal{overscroll-behavior:contain}
+body[data-page="game"] .modal-footer{position:sticky;bottom:-1px;padding-top:14px;background:linear-gradient(180deg,#f0f8f300,#f0f8f3 25%)}
+@media(max-width:700px){
+ body[data-page="arena"] .shell,
+ body[data-page="journey"] .shell,
+ body[data-page="world"] .shell,
+ body[data-page="heroes"] .shell,
+ body[data-page="progress"] .shell{min-height:calc(100dvh - 74px);padding:18px 13px 28px}
+ body[data-page="arena"] .section-heading,
+ body[data-page="journey"] .section-heading,
+ body[data-page="world"] .section-heading,
+ body[data-page="heroes"] .section-heading{align-items:flex-start;flex-direction:column;gap:6px;padding-bottom:13px;margin-bottom:15px}
+ body[data-page="arena"] .section-heading h2,
+ body[data-page="journey"] .section-heading h2,
+ body[data-page="world"] .section-heading h2,
+ body[data-page="heroes"] .section-heading h2{font-size:24px}
+ body[data-page="arena"] .arena-feature-grid{gap:8px}
+ body[data-page="arena"] .arena-feature{min-height:100px;padding:12px}
+ body[data-page="arena"] .arena-account,
+ body[data-page="arena"] .arena-challenge,
+ body[data-page="arena"] .arena-board,
+ body[data-page="arena"] .nations-board{padding:14px}
+ body[data-page="arena"] .arena-toolbar{align-items:stretch;flex-direction:column}
+ body[data-page="arena"] .arena-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ body[data-page="arena"] .arena-filter{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ body[data-page="arena"] .arena-filter input{width:92px}
+ body[data-page="world"] .world-map{min-height:290px}
+ body[data-page="journey"] .quest-detail,
+ body[data-page="world"] .world-detail{padding:15px}
+ body[data-page="progress"] .daily-panel,
+ body[data-page="progress"] .badge-panel{min-height:180px;padding:17px}
+}
