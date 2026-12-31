@@ -935,3 +935,59 @@ body[data-page="game"] .modal-footer{position:sticky;bottom:-1px;padding-top:14p
 .vault-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
 .vault-reference{min-height:18px;color:#8a713c;font-size:10px;margin:12px 0 0}
 @media(max-width:480px){.vault-hints{gap:5px}.vault-hint{font-size:9px;min-height:44px}.vault-answers{grid-template-columns:1fr}.vault-intro{padding:11px}.vault-question{font-size:18px}}
+
+
+/* TV-style Qur'an Speed Race dashboard */
+.speed-race{margin:0 0 27px;padding:19px;border-radius:24px!important;border:1px solid #b9ddca!important;background:linear-gradient(145deg,#fff,#eff8f2)!important;box-shadow:0 12px 28px #174b3c16!important}
+.race-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.race-heading>div{min-width:0}.race-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e54848;box-shadow:0 0 0 5px #e548481c;margin-right:8px}
+.race-kicker{font-size:9px;letter-spacing:1.7px;font-weight:900;color:#b14b3c}
+.race-heading h2{font-size:clamp(20px,4vw,28px);margin:6px 0 3px;color:#163c31;letter-spacing:-.6px}
+.race-heading p{margin:0;color:#637c70;font-size:11px;line-height:1.5}
+.race-tv-mark{flex:0 0 58px;height:48px;display:grid;place-content:center;text-align:center;border-radius:13px;background:linear-gradient(145deg,#174b3d,#092d28);color:#fff;font-weight:950;letter-spacing:1px;box-shadow:0 5px 12px #0a3e3028}
+.race-tv-mark small{font-size:7px;color:#f4cf78;letter-spacing:2px}
+.race-screen{position:relative;overflow:hidden;padding:13px 13px 11px;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#1c5a4a,#0b2e2c 65%,#08211f);border:5px solid #d5e5db;box-shadow:inset 0 0 0 1px #ffffff22,0 8px 20px #092c2225;color:#fff}
+.race-screen-top,.race-screen-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#c6e5d5;font-size:8px;letter-spacing:1px;font-weight:850}
+.race-distance{color:#f4d68c;text-align:right}
+.race-track{position:relative;display:grid;gap:13px;padding:18px 44px 17px 0;min-height:210px}
+.race-lane{display:grid;grid-template-columns:48px minmax(0,1fr) 29px;align-items:center;gap:7px;min-width:0}
+.race-runner-name{font-size:8px;font-weight:950;letter-spacing:.6px;color:#d4eee0}
+.race-lane-road{height:24px;position:relative;border-radius:20px;background:repeating-linear-gradient(90deg,#ffffff10 0 22px,#ffffff1d 22px 24px);border-bottom:1px solid #ffffff35}
+.race-runner{position:absolute;left:0;top:-10px;font-size:24px;line-height:1;transition:left .32s ease;filter:drop-shadow(0 3px 3px #0008)}
+.race-runner.you-runner{filter:drop-shadow(0 0 5px #a5f1bf)}
+.race-runner.alt{filter:hue-rotate(65deg) drop-shadow(0 3px 3px #0008)}
+.race-runner.third{filter:hue-rotate(190deg) drop-shadow(0 3px 3px #0008)}
+.race-lane>b{font-size:8px;color:#f2d995;text-align:right}
+.race-finish{position:absolute;right:0;top:9px;bottom:8px;width:39px;border-left:2px dashed #f4d68c;display:flex;align-items:center;flex-direction:column;justify-content:space-between;color:#f4d68c;font-size:9px;font-weight:950}
+.race-finish>span:first-child{font-size:20px}
+.race-house{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#f4d68c,#bb8833);color:#173c31;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 9px #0005}
+.race-screen-bottom{border-top:1px solid #ffffff1c;padding-top:10px;color:#d5e9dc;font-size:8px}
+.race-shop{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:stretch;margin:12px 0}
+.race-shop-item{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;padding:9px;border-radius:13px;background:linear-gradient(145deg,#fff,#f0f8f3);border:1px solid #d4e7db;color:#173d32;cursor:pointer}
+.race-shop-item:disabled{opacity:.5;cursor:not-allowed}
+.race-shop-icon{width:31px;height:31px;flex:0 0 31px;border-radius:10px;display:grid;place-items:center;background:#e4f4e9;color:#087f62;font-size:17px}
+.race-shop-item>span:nth-child(2){min-width:0;display:grid;gap:3px}
+.race-shop-item b{font-size:10px;white-space:nowrap}
+.race-shop-item small{font-size:8px;line-height:1.3;color:#6c8176}
+.race-shop-item>strong{font-size:8px;color:#a87318;white-space:nowrap}
+.race-wallet{display:grid;align-content:center;justify-items:center;padding:7px 10px;border-radius:12px;background:#e7f5ec;color:#6a8174;font-size:7px;letter-spacing:.7px;font-weight:900}
+.race-wallet b{font-size:15px;color:#087f62}
+.race-question-box{padding:14px;border-radius:16px;background:#fff;border:1px solid #d7e8de}
+.race-question-head{display:flex;justify-content:space-between;gap:8px;color:#8a6b2c;font-size:8px;letter-spacing:1px;font-weight:950}
+.race-question-box h3{font-size:clamp(15px,3vw,19px);line-height:1.5;color:#173d32;margin:10px 0 13px}
+.race-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.race-answer{min-height:43px;padding:9px 11px;border-radius:11px;background:linear-gradient(145deg,#f5faf6,#eaf5ee);border:1px solid #d2e6d9;color:#173d32;text-align:left;font:800 11px inherit;cursor:pointer}
+.race-answer:hover{border-color:#58b78b;background:#e4f6eb}
+.race-answer.race-wrong{border-color:#d77777;background:#fff0f0}
+.race-start{grid-column:1/-1;min-height:46px;border:0;border-radius:12px;background:linear-gradient(145deg,#19a77d,#087f62);color:#fff;font-size:11px;font-weight:950;letter-spacing:.8px;box-shadow:0 5px 12px #087f6233;cursor:pointer}
+.race-feedback{min-height:17px;margin:10px 0 0;color:#648074;font-size:10px}
+.race-note{margin:9px 2px 0;color:#7b8e84;font-size:8px;line-height:1.5}
+@media(max-width:600px){
+ .speed-race{padding:13px;margin-bottom:22px;border-radius:19px!important}
+ .race-heading{margin-bottom:11px}.race-heading h2{font-size:20px}.race-tv-mark{width:49px;height:43px;flex-basis:49px}
+ .race-screen{padding:11px 9px 9px;border-width:4px}.race-track{gap:11px;min-height:190px;padding-right:39px}
+ .race-lane{grid-template-columns:42px minmax(0,1fr) 25px;gap:5px}.race-runner-name{font-size:7px}.race-runner{font-size:21px}
+ .race-shop{grid-template-columns:1fr 1fr}.race-wallet{grid-column:1/-1;display:flex;justify-content:center;gap:8px;min-height:34px}
+ .race-shop-item{padding:8px 7px;gap:6px}.race-shop-item b{font-size:9px}.race-shop-item small{font-size:7px}.race-shop-item>strong{font-size:7px}
+ .race-question-box{padding:12px}.race-answers{grid-template-columns:1fr}.race-answer{min-height:42px}
+}
