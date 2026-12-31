@@ -34,7 +34,7 @@ class RaceRoom extends Room {
       this.players.delete(client.auth.userId);
       if (this.players.size < 2 && this.status === "running") this.status = "waiting";
       await this.persist();
-      this.broadcast("state", this.snapshot(null));
+      this.sendStates();
     });
   }
   async onJoin(client) {
@@ -56,6 +56,9 @@ class RaceRoom extends Room {
     if (this.players.size < 2 && this.status === "running") this.status = "waiting";
     await this.persist();
     this.broadcast("state", this.snapshot(null));
+  }
+  sendStates() {
+    for (const client of this.clients) client.send("state", this.snapshot(client.auth.userId));
   }
   snapshot(userId) {
     return {
