@@ -1,5 +1,4 @@
 import { neon } from "@neondatabase/serverless";
-import { arenaQuestions } from "./_lib/arena-questions.js";
 import { json, getPlayer, sameOrigin } from "./_lib/arena-utils.js";
 
 export async function onRequestPost({ request, env }) {
@@ -22,19 +21,23 @@ export async function onRequestPost({ request, env }) {
       WHERE player_id = ${player.id}::uuid AND created_at > now() - interval '1 hour'
     `;
     if (recent[0].count >= 20) return json({ code:"challenge_rate_limited" }, 429);
-    const chosen = [...arenaQuestions].sort(() => Math.random() - 0.5).slice(0, 5);
+    const chosen = await sql`SELECT id, category, prompt_en, prompt_ar, choices, answer_id, reference FROM arena_question_bank WHERE active = TRUE ORDER BY random() LIMIT 5`;
+    if (chosen.length < 5) return json({ code:"question_bank_unavailable" }, 503);
     const attemptId = crypto.randomUUID();
-    const publicQuestions = chosen.map(q => ({
-      id:q.id, category:q.category, question:q[language],
-      choices:Object.entries(q.choices).map(([id, value]) => ({ id, text:value[language] })),
-      reference:q.reference
-    }));
-    const answerKey = Object.fromEntries(chosen.map(q => [q.id, q.answer]));
+    const publicQuestions = chosen.map(q => {
+      const correctText = q.choices[q.answer_id][language];
+      const shuffled = Object.entries(q.choices).map(([, value]) => value[language]).sort(() => Math.random() - 0.5);
+      const choices = shuffled.map((text, index) => ({ id:["a","b","c","d"][index], text }));
+      const correctChoice = choices.find(choice => choice.text === correctText);
+      return { id:q.id, category:q.category, question:language === "ar" ? q.prompt_ar : q.prompt_en, choices, reference:q.reference, correctChoiceId:correctChoice.id };
+    });
+    const answerKey = Object.fromEntries(publicQuestions.map(q => [q.id, q.correctChoiceId]));
+    const clientQuestions = publicQuestions.map(({ correctChoiceId, ...question }) => question);
     await sql`
       INSERT INTO arena_attempts (id, player_id, question_payload, answer_key, expires_at)
-      VALUES (${attemptId}::uuid, ${player.id}::uuid, ${JSON.stringify(publicQuestions)}::jsonb, ${JSON.stringify(answerKey)}::jsonb, now() + interval '15 minutes')
+      VALUES (${attemptId}::uuid, ${player.id}::uuid, ${JSON.stringify(clientQuestions)}::jsonb, ${JSON.stringify(answerKey)}::jsonb, now() + interval '15 minutes')
     `;
-    return json({ attemptId, expiresInSeconds:900, questions:publicQuestions, maxPoints:100 });
+    return json({ attemptId, expiresInSeconds:900, questions:clientQuestions, maxPoints:100 });
   } catch {
     return json({ code:"challenge_unavailable" }, 503);
   }
