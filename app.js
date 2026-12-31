@@ -467,6 +467,10 @@ $("raceExtra").addEventListener("click",()=>{
 function applyRaceLanguage(){
  ["kicker","title","subtitle","round","distance","home","ready","start","boost","boostDesc","extra","extraDesc","wallet","question","press","readyQ","hint","ai"].forEach(key=>raceSetText("race"+key[0].toUpperCase()+key.slice(1),key));
  if($("raceStart"))$("raceStart").textContent=raceText("start");
+ $("raceRaceStatus").textContent=raceRun?raceText("running"):raceText("ready");
+ $("raceQuestionCount").textContent=raceRun?raceText("questionOf")+" "+(raceRun.index+1)+" / "+raceRun.questions.length:raceText("press");
+ if(!raceRun){$("raceQuestion").textContent=raceText("readyQ");$("raceFeedback").textContent=raceText("hint");}
+ $("raceNote").textContent=raceText("ai");
  if(raceRun&&!raceRun.finished)raceRenderQuestion();
  if(raceRun)raceRenderProgress();
  raceRenderWallet();
