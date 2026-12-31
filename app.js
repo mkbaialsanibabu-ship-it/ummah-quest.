@@ -801,4 +801,16 @@ function syncPageFromUrl(){
 $("homeNav").addEventListener("click",goBackPage);
 window.addEventListener("popstate",syncPageFromUrl);
 window.addEventListener("hashchange",syncPageFromUrl);
-syncPageFromUrl();
+// Always boot into the dashboard after a reload. A stale deep link must never
+// hide the dashboard before its destination has mounted successfully.
+try{
+ history.replaceState({page:"home"},"","#home");
+ navigatePage("home",true);
+}catch(error){
+ document.body.dataset.page="home";
+ document.body.dataset.route="home";
+ dashboardShell.hidden=false;
+ dashboardShell.style.display="block";
+ standalonePage.hidden=true;
+ console.error("UMMAH QUEST navigation recovery:",error);
+}
