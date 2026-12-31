@@ -29,7 +29,10 @@ arabic:[
 ]};
 const memoryPairs=[{ar:"كِتَابٌ",ha:"Littafi",en:"Book",meaning:"book"},{ar:"مَاءٌ",ha:"Ruwa",en:"Water",meaning:"water"},{ar:"بَيْتٌ",ha:"Gida",en:"House",meaning:"house"},{ar:"عِلْمٌ",ha:"Ilimi",en:"Knowledge",meaning:"knowledge"}];
 const defaultState={xp:0,completed:0,streak:0,lastDay:"",badges:[],sound:true};
-let state={...defaultState,...JSON.parse(localStorage.getItem("uq-progress")||"{}")};
+let savedProgress={};
+try{const rawProgress=localStorage.getItem("uq-progress");savedProgress=rawProgress?JSON.parse(rawProgress):{};if(!savedProgress||typeof savedProgress!=="object"||Array.isArray(savedProgress))savedProgress={};}
+catch(error){console.warn("Saved progress could not be read; starting with safe defaults.",error);try{localStorage.removeItem("uq-progress")}catch(ignore){}}
+let state={...defaultState,...savedProgress};
 let lang="en",current=[],index=0,score=0,selected=false,activeGame="",activeStage=-1,dailyDone=!!state.dailyDone,heroSkillUsed=false,heroShieldReady=false;
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem("uq-progress",JSON.stringify({...state,dailyDone}));renderStats();renderQuestMap();renderHeroes();renderWorld();renderRelics()}
@@ -803,14 +806,26 @@ window.addEventListener("popstate",syncPageFromUrl);
 window.addEventListener("hashchange",syncPageFromUrl);
 // Always boot into the dashboard after a reload. A stale deep link must never
 // hide the dashboard before its destination has mounted successfully.
+let uqBootComplete=false;
+window.addEventListener("error",event=>{
+ if(uqBootComplete)return;
+ console.error("UMMAH QUEST startup recovery:",event.error||event.message);
+ document.body.dataset.page="home";document.body.dataset.route="home";
+ const home=document.getElementById("dashboardShell"),standalone=document.getElementById("standalonePage"),modal=document.getElementById("gameModal");
+ if(home){home.hidden=false;home.style.display="block";}
+ if(standalone){standalone.hidden=true;standalone.style.display="none";}
+ if(modal)modal.classList.add("hidden");
+});
 try{
  history.replaceState({page:"home"},"","#home");
  navigatePage("home",true);
+ uqBootComplete=true;
 }catch(error){
  document.body.dataset.page="home";
  document.body.dataset.route="home";
  dashboardShell.hidden=false;
  dashboardShell.style.display="block";
  standalonePage.hidden=true;
+ standalonePage.style.display="none";
  console.error("UMMAH QUEST navigation recovery:",error);
 }
