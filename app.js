@@ -231,6 +231,7 @@ function renderArenaLanguage(){
  Object.entries(map).forEach(([id,key])=>{const el=$(id);if(el)el.textContent=arenaText(key)});
  $("arenaCountryFilter").placeholder=lang==="ar"?"مثال: NG":"e.g. NG";
  $("arenaHeading").textContent="Global Arena";
+ const nationsTitle=$("nationsBoardTitle");if(nationsTitle)nationsTitle.textContent=lang==="ar"?"كأس الدول · ترتيب الدول":"Nations Cup · Country rankings";
 }
 function arenaEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 async function loadArenaLeaderboard(){
@@ -359,7 +360,7 @@ $("arenaSignOut").addEventListener("click",async()=>{
   try{await arenaRequest("/api/arena/me",{method:"DELETE"});renderArenaPlayer(null);$("arenaChallengePanel").hidden=true;$("arenaAccountMessage").textContent=arenaUi("signedOut");}
   catch{$("arenaAccountMessage").textContent=arenaUi("offline");}
 });
-$("languageSelect").addEventListener("change",renderArenaAccountLanguage);
+$("languageSelect").addEventListener("change",()=>{renderArenaAccountLanguage();loadArenaNations();});
 renderArenaAccountLanguage();
 loadArenaPlayer();
 
