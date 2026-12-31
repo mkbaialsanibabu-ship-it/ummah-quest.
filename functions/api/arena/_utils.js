@@ -1,3 +1,5 @@
+import { neon } from "@neondatabase/serverless";
+
 export function json(data, status = 200, extraHeaders = {}) {
   return Response.json(data, {
     status,
@@ -25,7 +27,7 @@ export async function getPlayer(request, env) {
   if (!env.DATABASE_URL) return null;
   const token = cookieValue(request, "uq_arena_session");
   if (!token || token.length < 32 || token.length > 128) return null;
-  const sql = (await import("@neondatabase/serverless")).neon(env.DATABASE_URL);
+  const sql = neon(env.DATABASE_URL);
   const tokenHash = await sha256(token);
   const rows = await sql`
     SELECT p.id, p.display_name, p.country_code
