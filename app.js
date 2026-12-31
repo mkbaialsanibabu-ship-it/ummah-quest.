@@ -489,6 +489,7 @@ function raceFinish(won){
  if(!raceRun||raceRun.finished)return;
  raceRun.finished=true;
  if(raceTicker){clearInterval(raceTicker);raceTicker=null;}
+ if(raceRoom){raceRoom.leave();raceRoom=null;racePending.clear();}
  $("raceQuestion").textContent=won?raceText("win"):raceText("lose");
  $("raceAnswers").innerHTML='<button type="button" class="race-start" id="raceRestart">'+raceText("start")+'</button>';
  $("raceRestart").addEventListener("click",startSpeedRace);
