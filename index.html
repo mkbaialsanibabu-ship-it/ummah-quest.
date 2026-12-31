@@ -51,6 +51,26 @@
         <article class="arena-feature"><span>🏆</span><strong id="arenaWeeklyTitle">Weekly League</strong><small id="arenaWeeklyDesc">Climb the weekly rankings</small></article>
         <article class="arena-feature"><span>🌍</span><strong id="arenaNationsTitle">Nations Cup</strong><small id="arenaNationsDesc">Represent your country</small></article>
       </div>
+      <div class="arena-account panel" id="arenaAccount">
+        <div class="arena-account-copy"><strong id="arenaAccountTitle">Enter the Global Arena</strong><p id="arenaAccountHint">Create a guest player profile to compete. Your scores are checked by the server.</p></div>
+        <form class="arena-register-form" id="arenaRegisterForm">
+          <label><span id="arenaNameLabel">Player name</span><input id="arenaPlayerName" name="displayName" minlength="3" maxlength="24" autocomplete="nickname" required placeholder="3–24 characters"></label>
+          <label><span id="arenaCountryCodeLabel">Country code</span><input id="arenaPlayerCountry" name="countryCode" value="NG" minlength="2" maxlength="2" pattern="[A-Za-z]{2}" required aria-label="Two-letter country code"></label>
+          <button class="arena-primary" type="submit" id="arenaRegisterButton">Create player</button>
+        </form>
+        <div class="arena-player-panel" id="arenaPlayerPanel" hidden>
+          <div><strong id="arenaSignedInName"></strong><small id="arenaSignedInCountry"></small></div>
+          <button class="arena-primary" type="button" id="arenaStartChallenge">Start daily challenge</button>
+          <button class="arena-signout" type="button" id="arenaSignOut">Sign out</button>
+        </div>
+        <p class="arena-account-message" id="arenaAccountMessage" role="status" aria-live="polite"></p>
+      </div>
+      <div class="arena-challenge panel" id="arenaChallengePanel" hidden>
+        <div class="arena-challenge-head"><div><div class="eyebrow muted" id="arenaChallengeEyebrow">SERVER-VERIFIED CHALLENGE</div><h3 id="arenaChallengeTitle">Daily Sprint</h3></div><span id="arenaChallengeProgress">5 questions · 100 XP</span></div>
+        <div id="arenaChallengeQuestions"></div>
+        <button class="arena-primary arena-submit" type="button" id="arenaSubmitChallenge" disabled>Submit answers</button>
+        <p class="arena-account-message" id="arenaChallengeMessage" role="status" aria-live="polite"></p>
+      </div>
       <div class="arena-toolbar">
         <div class="arena-periods" role="group" aria-label="Leaderboard period">
           <button type="button" class="arena-period active" data-arena-period="daily" id="arenaDailyTab">Daily</button>
