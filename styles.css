@@ -1096,7 +1096,7 @@ body:not([data-page="home"]) .shell{
 body:not([data-page="home"]) .shell>section[data-page]{
  width:100%;max-width:1240px;margin-left:auto;margin-right:auto;
 }
-body[data-page="game"] .shell{display:none!important}
+body[data-page="game"] #dashboardShell{display:none!important}
 body[data-page="game"] #gameModal{
  position:fixed;inset:62px 0 0;z-index:1100;display:block;
  padding:0;background:#f4f8f5;overflow-y:auto;
