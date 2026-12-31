@@ -600,7 +600,8 @@ body[data-page="world"] .shell>section:not([data-page="world"]),
 body[data-page="heroes"] .shell>section:not([data-page="heroes"]),
 body[data-page="progress"] .shell>section:not([data-page="progress"]),
 body[data-page="race"] .shell>section:not([data-page="race"]){display:none!important}
-body[data-page="game"] .shell{display:none!important}
+body[data-page="game"] #dashboardShell{display:none!important}
+body[data-page="game"] #standalonePage{display:block!important;width:100%;max-width:none;min-height:calc(100dvh - 62px);margin:0;padding:0;background:#f4f8f5}
 body[data-page="game"] #gameModal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#061426;overflow-y:auto}
 body[data-page="game"] #gameModal.hidden{display:none!important}
 body[data-page="game"] .game-modal{width:min(760px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;border-radius:25px;padding:clamp(20px,4vw,38px)}
