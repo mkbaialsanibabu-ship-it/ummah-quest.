@@ -21,7 +21,7 @@ Open index.html in a browser, or serve the folder with any static web server. No
 
 ## Global Arena
 
-- The live leaderboard reads only verified score events from Neon Postgres. Daily, weekly, all-time and country filters are available.
+- The live player leaderboard reads only verified score events from Neon Postgres. Daily, weekly, all-time and country filters are available. The Nations Cup panel separately aggregates verified points by country.
 - Guest player profiles are created server-side. A random session token is stored only as a SHA-256 hash in Neon and sent to the browser in a Secure, HttpOnly, SameSite cookie.
 - The server issues five-question challenges from a question bank stored in Neon. Correct answers are stored only in the private database (not in this public repository or the browser response); answer choices are shuffled for each attempt. The submit endpoint checks every answer, expires attempts after 15 minutes, prevents re-use, calculates the score itself, and enforces one verified score per player per UTC day.
 - The score API never accepts a client-supplied XP total. Only a completed server-validated attempt creates a verified score event.
