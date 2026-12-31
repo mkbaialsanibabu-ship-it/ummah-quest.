@@ -22,7 +22,34 @@
     </div>
   </header>
   <main class="shell">
-    <section class="hero" data-page="home">
+    
+    <section class="speed-race panel" id="speedRace" data-page="home" aria-label="Quran Speed Race">
+      <div class="race-heading"><div><span class="race-live-dot"></span><span class="race-kicker" id="raceKicker">LIVE RACE ARENA</span><h2 id="raceTitle">Qur'an Speed Race</h2><p id="raceSubtitle">Answer quickly. Race to the finish. Reach your home first.</p></div><span class="race-tv-mark">UQ <small>LIVE</small></span></div>
+      <div class="race-screen">
+        <div class="race-screen-top"><span id="raceRoundLabel">THE LONG ROAD HOME</span><span class="race-distance" id="raceDistance">FINISH · 1,800 M</span></div>
+        <div class="race-track" id="raceTrack">
+          <div class="race-lane"><span class="race-runner-name">YOU</span><div class="race-lane-road"><span class="race-runner you-runner" id="raceYou">🏃</span></div><b id="raceYouPct">0%</b></div>
+          <div class="race-lane"><span class="race-runner-name">ZAYD</span><div class="race-lane-road"><span class="race-runner bot-runner" id="raceBot0">🏃</span></div><b id="raceBot0Pct">0%</b></div>
+          <div class="race-lane"><span class="race-runner-name">MARYAM</span><div class="race-lane-road"><span class="race-runner bot-runner alt" id="raceBot1">🏃</span></div><b id="raceBot1Pct">0%</b></div>
+          <div class="race-lane"><span class="race-runner-name">HAMZA</span><div class="race-lane-road"><span class="race-runner bot-runner third" id="raceBot2">🏃</span></div><b id="raceBot2Pct">0%</b></div>
+          <div class="race-finish"><span>🏁</span><span id="raceHomeLabel">HOME</span><div class="race-house">⌂</div></div>
+        </div>
+        <div class="race-screen-bottom"><span id="raceRaceStatus">READY WHEN YOU ARE</span><span id="raceLeadStatus">0 M / 1,800 M</span></div>
+      </div>
+      <div class="race-shop">
+        <button type="button" class="race-shop-item" id="raceBoost"><span class="race-shop-icon">⚡</span><span><b id="raceBoostTitle">Speed Boost</b><small id="raceBoostDesc">Double your running power · 50 XP</small></span><strong>50 XP</strong></button>
+        <button type="button" class="race-shop-item" id="raceExtra"><span class="race-shop-icon">＋</span><span><b id="raceExtraTitle">Extra Question</b><small id="raceExtraDesc">Add one more question · 30 XP</small></span><strong>30 XP</strong></button>
+        <span class="race-wallet"><span id="raceWalletLabel">YOUR XP</span> <b id="raceWallet">0</b></span>
+      </div>
+      <div class="race-question-box">
+        <div class="race-question-head"><span id="raceQuestionLabel">RACE QUESTION</span><span id="raceQuestionCount">Press Start to begin</span></div>
+        <h3 id="raceQuestion">Ready to race for your home?</h3>
+        <div class="race-answers" id="raceAnswers"><button type="button" class="race-start" id="raceStart">START THE RACE</button></div>
+        <p class="race-feedback" id="raceFeedback" role="status" aria-live="polite">Choose the correct answer as quickly as you can.</p>
+      </div>
+      <p class="race-note" id="raceNote">Rivals shown here are AI racers. Online player races can be added when live race matchmaking is connected.</p>
+    </section>
+<section class="hero" data-page="home">
       <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span><span data-i18n="welcomeEyebrow">ILIMI CIKIN WASA</span></div>
         <h1 data-i18n="heroTitle">Ka koyi. Ka taka. <em>Ka bunƙasa.</em></h1>
         <p data-i18n="heroText">Tafiya mai cike da ƙalubale don ƙara ilimin Musulunci — a hankali, cikin nishaɗi.</p>
