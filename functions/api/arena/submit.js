@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import { json, getPlayer, sameOrigin } from "./_utils.js";
+import { json, getPlayer, sameOrigin } from "./_lib/arena-utils.js";
 
 export async function onRequestPost({ request, env }) {
   if (!env.DATABASE_URL) return json({ code:"arena_not_configured" }, 503);
