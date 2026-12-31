@@ -435,11 +435,30 @@ function raceRenderQuestion(){
  $("raceAnswers").innerHTML=q.a.map((a,i)=>'<button type="button" class="race-answer" data-race-answer="'+i+'">'+tr(a)+'</button>').join("");
  $("raceFeedback").textContent=raceText("hint");
 }
+let raceRoom=null,racePending=new Map(),raceRequestCounter=0;
 async function raceRequest(action,extra={}){
- const response=await fetch("/api/race/match",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({action,matchId:raceMatch?.id,...extra})});
- const data=await response.json().catch(()=>({}));
- if(!response.ok)throw new Error(data.message||data.code||"race_service_unavailable");
- return data;
+ if(!uqPlayDropSdk)throw new Error("race_service_unavailable");
+ if(action==="join"){
+  if(!raceRoom){
+   raceRoom=await uqPlayDropSdk.multiplayer.join("race");
+   raceRoom.onMessage("state",data=>{if(raceRun)raceApplyServerState(data)});
+   raceRoom.onMessage("reply",message=>{
+    const pending=racePending.get(message?.requestId);
+    if(!pending)return;
+    racePending.delete(message.requestId);pending.resolve(message.data);
+   });
+  }
+  action="state";
+ }
+ const requestId="rq-"+(++raceRequestCounter)+"-"+Date.now();
+ const result=new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{racePending.delete(requestId);reject(new Error("race_timeout"))},8000);
+  racePending.set(requestId,{resolve:data=>{clearTimeout(timer);resolve(data)},reject});
+ });
+ if(action==="advance")raceRoom.send("advance",{requestId,meters:extra.meters});
+ else if(action==="leave")raceRoom.send("leave",{requestId});
+ else raceRoom.send("snapshot",{requestId});
+ return result;
 }
 function raceApplyServerState(data){
  if(!data?.match)return;
