@@ -376,3 +376,48 @@ button:focus-visible,a:focus-visible{outline:2px solid #f1cf83;outline-offset:3p
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* Mobile performance: keep the full game, reduce expensive paint work on phones */
+@media (max-width: 700px) {
+  html { scroll-behavior: auto; }
+  body { background-attachment: scroll; }
+  .ambient { display: none; filter: none; }
+  .topbar, .panel, .close-btn, .modal-backdrop, .scene-backdrop {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .topbar { background: #091a2a; }
+  .panel { background: #0d2335; }
+  .stat-card, .panel, .game-card, .arena-feature, .arena-account,
+  .arena-challenge, .arena-board, .nations-board, .quest-node,
+  .quest-detail, .world-detail, .world-stop, .hero-choice, .reward-item {
+    box-shadow: none !important;
+  }
+  .game-symbol, .arena-feature span, .moon, .hero-portrait {
+    filter: none !important;
+    text-shadow: none !important;
+  }
+  .game-card, .quest-node, .world-stop, .hero-choice,
+  .arena-primary, .primary-btn, .quest-start, .world-start, .treasure-btn {
+    transition: none !important;
+  }
+  .game-card:hover, .quest-node.available:hover,
+  .world-stop:not(:disabled):hover, .hero-choice:not(:disabled):hover,
+  .arena-primary:hover, .primary-btn:hover, .quest-start:hover, .world-start:hover {
+    transform: none !important;
+    filter: none !important;
+  }
+  .game-card:before { display: none !important; }
+  .world-map { box-shadow: none !important; }
+  .progress-track span { box-shadow: none !important; }
+  .traveler-marker, .world-traveler, .route-path {
+    animation: none !important;
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
