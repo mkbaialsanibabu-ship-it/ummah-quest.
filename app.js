@@ -251,13 +251,13 @@ async function loadArenaLeaderboard(){
   list.innerHTML=rows.map(row=>'<div class="arena-player-row"><b class="arena-rank">#'+arenaEscape(row.rank)+'</b><span class="arena-player-name">'+arenaEscape(row.display_name)+'</span><span class="arena-player-country">'+arenaEscape(row.country_code)+'</span><strong class="arena-player-score">'+arenaEscape(row.points)+' XP</strong></div>').join("");
  }catch(error){status.textContent=arenaText("offline");}
 }
-function openGlobalArena(){ $("globalArena").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});loadArenaLeaderboard();}
+function openGlobalArena(){navigatePage("arena");loadArenaLeaderboard();}
 $("gameGrid").addEventListener("click",e=>{if(e.target.closest("[data-open-arena]"))openGlobalArena()});
 document.querySelectorAll("[data-arena-period]").forEach(btn=>btn.addEventListener("click",()=>{arenaPeriod=btn.dataset.arenaPeriod;document.querySelectorAll("[data-arena-period]").forEach(b=>b.classList.toggle("active",b===btn));loadArenaLeaderboard()}));
 $("arenaRefresh").addEventListener("click",loadArenaLeaderboard);
 $("arenaCountryFilter").addEventListener("change",loadArenaLeaderboard);
 
-$("gameGrid").addEventListener("click",e=>{const card=e.target.closest("[data-game]");if(card)startGame(card.dataset.game)});
+$("gameGrid").addEventListener("click",e=>{const link=e.target.closest("[data-page-link]");if(link){navigatePage(link.dataset.pageLink);return;}const card=e.target.closest("[data-game]");if(card){navigatePage("game");startGame(card.dataset.game);}});
 $("closeModal").addEventListener("click",closeModal);$("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal"))closeModal()});$("nextQuestion").addEventListener("click",next);
 $("languageSelect").addEventListener("change",e=>{stopGuideVoice();lang=e.target.value;applyLanguage()});
 $("soundToggle").addEventListener("click",()=>{state.sound=!state.sound;save();$("soundToggle").textContent=state.sound?"♫":"♪";showToast(t(state.sound?"soundOn":"soundOff"))});
@@ -380,3 +380,26 @@ async function loadArenaNations(){
   list.innerHTML=rows.map((row,index)=>'<div class="nation-row"><b class="nation-rank">#'+(index+1)+'</b><span class="nation-code">'+arenaEscape(row.country_code)+'</span><span class="nation-players">'+arenaEscape(row.players)+' '+(lang==="ar"?"لاعب":"players")+'</span><strong class="nation-points">'+arenaEscape(row.points)+' XP</strong></div>').join("");
  }catch(error){status.textContent=lang==="ar"?"تعذر تحميل ترتيب الدول.":"Country rankings are temporarily unavailable.";}
 }
+
+
+// Focused page routing: each major area has its own URL and screen.
+const pageTitles={home:"UMMAH QUEST",arena:"Global Arena",journey:"Quest Map",world:"World Explorer",heroes:"Heroes & Rewards",progress:"Daily & Achievements",game:"Quest"};
+function navigatePage(page,replace=false){
+ const valid=Object.hasOwn(pageTitles,page)?page:"home";
+ document.body.dataset.page=valid;
+ const hash=valid==="home"?"#home":"#"+valid;
+ if(replace)history.replaceState({page:valid},"",hash);else if(location.hash!==hash)history.pushState({page:valid},"",hash);
+ $("homeNav").classList.toggle("is-home",valid==="home");
+ $("homeNavText").textContent=lang==="ar"?"الرئيسية":lang==="ha"?"Gida":"Home";
+ if(valid==="arena")loadArenaLeaderboard();
+ window.scrollTo({top:0,behavior:"instant"});
+}
+function syncPageFromUrl(){
+ const page=(location.hash||"#home").slice(1);
+ if(["arena","journey","world","heroes","progress"].includes(page)){navigatePage(page,true);return;}
+ navigatePage("home",true);
+}
+$("homeNav").addEventListener("click",()=>{if(document.body.dataset.page==="game")closeModal();navigatePage("home");});
+window.addEventListener("popstate",syncPageFromUrl);
+window.addEventListener("hashchange",()=>{const page=(location.hash||"#home").slice(1);if(page!=="game")navigatePage(["arena","journey","world","heroes","progress"].includes(page)?page:"home",true);});
+syncPageFromUrl();
