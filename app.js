@@ -223,7 +223,7 @@ function showChapter(i){
  const btn=$("startChapter");if(btn)btn.addEventListener("click",()=>startGame(s.game,i));
 }
 $("questMap").addEventListener("click",e=>{const node=e.target.closest("[data-stage]");if(node&&!node.disabled)showChapter(+node.dataset.stage)});
-function applyLanguage(){renderArenaLanguage();renderHeroes();renderWorld();renderQuestMap();if($("questDetail"))showChapter(0);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);el.innerHTML=v});$("languageSelect").value=lang;renderStats();if(typeof applyRaceLanguage==="function")applyRaceLanguage()}
+function applyLanguage(){renderArenaLanguage();renderHeroes();renderWorld();renderQuestMap();if($("questDetail"))showChapter(0);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);el.innerHTML=v});$("languageSelect").value=lang;renderStats();if(typeof applyRaceLanguage==="function")applyRaceLanguage();if(typeof applyMarketLanguage==="function")applyMarketLanguage()}
 function showToast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
 function playTone(ok){if(!state.sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:220;g.gain.setValueAtTime(.06,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.start();o.stop(c.currentTime+.18)}catch(e){}}
 
@@ -653,8 +653,97 @@ async function loadArenaNations(){
 }
 
 
+
+const marketCopy={
+ en:{intro:"Build your hero. Choose your style. Travel your own way.",balance:"VERIFIED ARENA XP",avatar:"MY AVATAR",ride:"MY RIDE",shop:"THE MARKET",shopTitle:"Shop your next upgrade",all:"All",avatars:"Avatars",clothing:"Clothing",mount:"Horses",vehicle:"Vehicles",ownedFilter:"My collection",owned:"owned",onFoot:"On foot",look:"Your selected look",rideHint:"Choose a horse or vehicle from the shop.",loading:"Loading your personal marketplace…",login:"Create your player profile in Global Arena to use the shop.",empty:"Nothing here yet. Try another category.",buy:"Buy",equip:"Equip",equipped:"Equipped",price:"XP",foot:"Items are saved to your player account. Earn verified XP in Global Arena to shop.",success:"Purchase successful. Item added to your collection!",equippedMsg:"Your avatar has been updated.",poor:"Not enough verified Arena XP yet. Complete a Global Arena challenge to earn more.",already:"You already own this item.",error:"Marketplace is temporarily unavailable.",collection:"Your collection",rideDescription:"Your selected ride",avatarName:"Your hero",count:"owned"},
+ ar:{intro:"اصنع بطلك. اختر مظهرك. وانطلق بطريقتك.",balance:"نقاط الساحة المؤكدة",avatar:"شخصيتي",ride:"وسيلة تنقلي",shop:"السوق",shopTitle:"اختر ترقيتك التالية",all:"الكل",avatars:"الشخصيات",clothing:"الملابس",mount:"الخيول",vehicle:"المركبات",ownedFilter:"مقتنياتي",owned:"مملوك",onFoot:"على قدميك",look:"مظهرك المختار",rideHint:"اختر حصاناً أو مركبة من المتجر.",loading:"جارٍ تحميل متجرك الشخصي…",login:"أنشئ ملف لاعب في الساحة العالمية لاستخدام المتجر.",empty:"لا توجد عناصر هنا. جرّب فئة أخرى.",buy:"شراء",equip:"ارتداء",equipped:"مجهز",price:"نقطة",foot:"تُحفظ المقتنيات في حساب اللاعب. اكسب نقاطاً مؤكدة في الساحة العالمية للتسوق.",success:"تم الشراء! أضيف العنصر إلى مجموعتك.",equippedMsg:"تم تحديث مظهر بطلك.",poor:"نقاط الساحة غير كافية. أكمل تحدياً في الساحة العالمية لكسب المزيد.",already:"هذا العنصر موجود لديك بالفعل.",error:"المتجر غير متاح مؤقتاً.",collection:"مجموعتك",rideDescription:"وسيلة تنقلك المختارة",avatarName:"بطلك",count:"مملوك"}
+};
+let marketData=null,marketFilter="all",marketBusy=false;
+function marketText(key){const l=lang==="ar"?"ar":"en";return marketCopy[l][key]||marketCopy.en[key]||key}
+function marketName(item){return item?.name?.[lang==="ar"?"ar":"en"]||item?.name?.en||""}
+function marketItem(id){return marketData?.catalog?.find(x=>x.id===id)||null}
+async function marketRequest(action,itemId){
+ const response=await fetch("/api/market",{method:action==="load"?"GET":"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},...(action==="load"?{}:{body:JSON.stringify({action,itemId})})});
+ const payload=await response.json().catch(()=>({}));
+ if(!response.ok){const error=new Error(payload.code||"market_unavailable");error.status=response.status;throw error}
+ return payload;
+}
+function renderMarket(){
+ if(!marketData)return;
+ const equipped=marketData.equipped||{};
+ const avatar=marketItem(equipped.avatar)||marketItem("avatar_scout");
+ const outfit=marketItem(equipped.outfit)||marketItem("outfit_traveler");
+ const head=marketItem(equipped.headwear),accessory=marketItem(equipped.accessory),ride=marketItem(equipped.vehicle);
+ $("marketBalance").textContent=marketData.balance+" XP";
+ $("marketAvatarBody").textContent=avatar?.icon||"🧑🏽‍🎓";
+ $("marketAvatarOutfit").textContent=outfit?.icon||"🥻";
+ $("marketAvatarHead").textContent=head?.icon||"";
+ $("marketAvatarAccessory").textContent=accessory?.icon||"";
+ $("marketAvatarName").textContent=marketName(avatar)||marketText("avatarName");
+ $("marketEquippedText").textContent=[marketName(outfit),marketName(head),marketName(accessory)].filter(Boolean).join(" · ")||marketText("look");
+ $("marketRideIcon").textContent=ride?.icon||"🚶";
+ $("marketRideName").textContent=marketName(ride)||marketText("onFoot");
+ $("marketRideDescription").textContent=ride?.description?.[lang==="ar"?"ar":"en"]||marketText("rideHint");
+ $("marketOwnedCount").textContent=marketData.owned.length+" "+marketText("owned");
+ const labels={all:"all",avatar:"avatars",clothing:"clothing",mount:"mount",vehicle:"vehicle",owned:"ownedFilter"};
+ document.querySelectorAll("[data-market-filter]").forEach(b=>{b.classList.toggle("active",b.dataset.marketFilter===marketFilter);b.textContent=marketText(labels[b.dataset.marketFilter]||"all")});
+ const items=marketData.catalog.filter(item=>marketFilter==="all"||(marketFilter==="owned"?marketData.owned.includes(item.id):item.category===marketFilter));
+ $("marketItems").innerHTML=items.map(item=>{
+  const owned=marketData.owned.includes(item.id),isEquipped=equipped[item.slot]===item.id;
+  const description=item.description?.[lang==="ar"?"ar":"en"]||item.description?.en||"";
+  return '<article class="market-item '+(isEquipped?"is-equipped":"")+'"><div class="market-item-art category-'+item.category+'"><span>'+item.icon+'</span>'+(isEquipped?'<b>✓</b>':"")+'</div><div class="market-item-info"><small>'+item.category.toUpperCase()+'</small><strong>'+marketName(item)+'</strong><p>'+description+'</p></div><div class="market-item-action">'+(owned?'<button type="button" class="market-equip" data-market-equip="'+item.id+'" '+(isEquipped?"disabled":"")+'>'+(isEquipped?marketText("equipped"):marketText("equip"))+'</button>':'<button type="button" class="market-buy" data-market-buy="'+item.id+'">'+marketText("buy")+' · '+item.price+' XP</button>')+'</div></article>';
+ }).join("");
+ if(!items.length)$("marketItems").innerHTML='<div class="market-empty">'+marketText("empty")+'</div>';
+}
+async function loadMarket(){
+ if(marketBusy)return;
+ marketBusy=true;$("marketStatus").textContent=marketText("loading");
+ try{
+  marketData=await marketRequest("load");
+  $("marketStatus").textContent="";
+  renderMarket();
+ }catch(error){
+  if(error.status===401){$("marketStatus").textContent=marketText("login");navigatePage("arena");$("arenaAccountMessage").textContent=marketText("login");}
+  else $("marketStatus").textContent=marketText("error");
+ }finally{marketBusy=false}
+}
+$("marketplace").addEventListener("click",async e=>{
+ const filter=e.target.closest("[data-market-filter]");
+ if(filter){marketFilter=filter.dataset.marketFilter;renderMarket();return}
+ const buy=e.target.closest("[data-market-buy]"),equip=e.target.closest("[data-market-equip]");
+ const button=buy||equip;if(!button||!marketData)return;
+ const itemId=button.dataset.marketBuy||button.dataset.marketEquip;
+ button.disabled=true;
+ try{
+  if(buy){
+   const result=await marketRequest("buy",itemId);
+   marketData.balance=result.balance;marketData.owned.push(itemId);
+   await marketRequest("equip",itemId);
+   const refreshed=await marketRequest("load");marketData=refreshed;
+   $("marketStatus").textContent=marketText("success");
+  }else{
+   await marketRequest("equip",itemId);
+   marketData=await marketRequest("load");
+   $("marketStatus").textContent=marketText("equippedMsg");
+  }
+  renderMarket();
+ }catch(error){
+  $("marketStatus").textContent=error.message==="not_enough_xp"?marketText("poor"):error.message==="already_owned"?marketText("already"):marketText("error");
+  button.disabled=false;
+ }
+});
+function applyMarketLanguage(){
+ if(!$("marketplace"))return;
+ $("marketIntro").textContent=marketText("intro");$("marketBalanceLabel").textContent=marketText("balance");
+ $("marketAvatarLabel").textContent=marketText("avatar");$("marketRideLabel").textContent=marketText("ride");
+ $("marketShopKicker").textContent=marketText("shop");$("marketShopTitle").textContent=marketText("shopTitle");
+ $("marketFootnote").textContent=marketText("foot");
+ if(marketData)renderMarket();
+}
+applyMarketLanguage();
+
 // Focused page routing: each major area has its own URL and screen.
-const pageTitles={home:"UMMAH QUEST",arena:"Global Arena",journey:"Quest Map",world:"World Explorer",heroes:"Heroes & Rewards",progress:"Daily & Achievements",game:"Quest"};
+const pageTitles={home:"UMMAH QUEST",arena:"Global Arena",journey:"Quest Map",world:"World Explorer",heroes:"Heroes & Rewards",shop:"Avatar & Vehicle Shop",progress:"Daily & Achievements",game:"Quest"};
 function navigatePage(page,replace=false){
  const valid=Object.hasOwn(pageTitles,page)?page:"home";
  document.body.dataset.page=valid;
@@ -662,15 +751,15 @@ function navigatePage(page,replace=false){
  if(replace)history.replaceState({page:valid},"",hash);else if(location.hash!==hash)history.pushState({page:valid},"",hash);
  $("homeNav").classList.toggle("is-home",valid==="home");
  $("homeNavText").textContent=lang==="ar"?"الرئيسية":lang==="ha"?"Gida":"Home";
- if(valid==="arena")loadArenaLeaderboard();
+ if(valid==="arena")loadArenaLeaderboard();\n if(valid==="shop")loadMarket();
  window.scrollTo({top:0,behavior:"instant"});
 }
 function syncPageFromUrl(){
  const page=(location.hash||"#home").slice(1);
- if(["arena","journey","world","heroes","progress"].includes(page)){navigatePage(page,true);return;}
+ if(["arena","journey","world","heroes","shop","progress"].includes(page)){navigatePage(page,true);return;}
  navigatePage("home",true);
 }
 $("homeNav").addEventListener("click",()=>{if(document.body.dataset.page==="game")closeModal();navigatePage("home");});
 window.addEventListener("popstate",syncPageFromUrl);
-window.addEventListener("hashchange",()=>{const page=(location.hash||"#home").slice(1);if(page!=="game")navigatePage(["arena","journey","world","heroes","progress"].includes(page)?page:"home",true);});
+window.addEventListener("hashchange",()=>{const page=(location.hash||"#home").slice(1);if(page!=="game")navigatePage(["arena","journey","world","heroes","shop","progress"].includes(page)?page:"home",true);});
 syncPageFromUrl();
