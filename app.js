@@ -817,8 +817,7 @@ window.addEventListener("error",event=>{
  if(modal)modal.classList.add("hidden");
 });
 try{
- history.replaceState({page:"home"},"","#home");
- navigatePage("home",true);
+ syncPageFromUrl();
  uqBootComplete=true;
 }catch(error){
  document.body.dataset.page="home";
