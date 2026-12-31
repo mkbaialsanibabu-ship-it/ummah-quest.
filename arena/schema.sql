@@ -17,7 +17,8 @@ CREATE TABLE IF NOT EXISTS arena_score_events (
   challenge_id text NOT NULL,
   points integer NOT NULL CHECK (points BETWEEN 0 AND 10000),
   verified boolean NOT NULL DEFAULT false,
-  created_at timestamptz NOT NULL DEFAULT now()
+  created_at timestamptz NOT NULL DEFAULT now(),
+  challenge_day date NOT NULL DEFAULT ((now() AT TIME ZONE 'UTC')::date)
 );
 
 CREATE INDEX IF NOT EXISTS arena_score_events_verified_created_idx
@@ -52,3 +53,7 @@ CREATE TABLE IF NOT EXISTS arena_attempts (
 );
 CREATE INDEX IF NOT EXISTS arena_attempts_player_created_idx
   ON arena_attempts (player_id, created_at DESC);
+
+CREATE UNIQUE INDEX IF NOT EXISTS arena_one_verified_score_per_player_day_idx
+  ON arena_score_events (player_id, challenge_day)
+  WHERE verified = true;
