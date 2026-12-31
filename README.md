@@ -23,12 +23,12 @@ Open index.html in a browser, or serve the folder with any static web server. No
 
 - The live leaderboard reads only verified score events from Neon Postgres. Daily, weekly, all-time and country filters are available.
 - Guest player profiles are created server-side. A random session token is stored only as a SHA-256 hash in Neon and sent to the browser in a Secure, HttpOnly, SameSite cookie.
-- The server issues five-question challenges from its private question bank. Correct answers remain server-side; the submit endpoint checks every answer, expires attempts after 15 minutes, prevents re-use, calculates the score itself, and enforces one verified score per player per UTC day.
+- The server issues five-question challenges from a question bank stored in Neon. Correct answers are stored only in the private database (not in this public repository or the browser response); answer choices are shuffled for each attempt. The submit endpoint checks every answer, expires attempts after 15 minutes, prevents re-use, calculates the score itself, and enforces one verified score per player per UTC day.
 - The score API never accepts a client-supplied XP total. Only a completed server-validated attempt creates a verified score event.
 - Guest profiles are browser-session based and do not yet provide email/social sign-in or cross-device account recovery. Do not describe them as fully authenticated accounts.
 - Daily/weekly competition scheduling, anti-abuse monitoring, moderation and prize operations remain future work. The Arena is an initial playable verified challenge system, not yet a full esports platform.
 - Required Cloudflare Pages Functions secret: `DATABASE_URL`. Never place the database connection string in HTML, `app.js`, or other public files.
-- Database tables: run `arena/migrations/002_global_arena_sessions.sql` against the Neon `neondb` database. The migration is additive and preserves existing player and score rows.
+- Database migrations: `arena/migrations/002_global_arena_sessions.sql` adds sessions, attempts and the daily-score guard; `arena/migrations/003_private_question_bank.sql` creates the private question bank. Both are additive. The current Neon database has these tables and ten active questions seeded.
 
 ## Content integrity
 Questions include source/reference labels. Quran questions refer to surah/ayah locations; hadith-based foundational knowledge cites well-known collections. This is an educational game, not a source of fatwas. Have qualified reviewers verify and expand the question bank before public launch. Do not add unverified narrations or attribute quotations without checking the original source.
