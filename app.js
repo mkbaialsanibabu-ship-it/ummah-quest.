@@ -187,7 +187,6 @@ const questStages=[
 {game:"arabic",icon:"ض",title:"chapterFive",story:"chapterFiveStory",reward:60},
 {game:"quran",icon:"♛",title:"chapterSix",story:"chapterSixStory",reward:100}
 ];
-];
 const advancedQuestStages=[
 {game:"quran",icon:"۞",title:{en:"The Verse Count Trial",ar:"اختبار عدد الآيات"},story:{en:"Master the verse counts of well-known chapters.",ar:"أتقن أعداد آيات السور المشهورة."},reward:120},
 {game:"quran",icon:"✦",title:{en:"The Revelation Timeline",ar:"تسلسل الوحي"},story:{en:"Explore the first revelation and key moments in the Qur'an's revelation.",ar:"اكتشف بداية الوحي ومحطات مهمة في نزول القرآن."},reward:130},
