@@ -160,3 +160,5 @@
 .arena-submit{margin-top:12px;min-width:160px}
 [dir="rtl"] .arena-answer{text-align:right}
 @media(max-width:600px){.arena-register-form{grid-template-columns:minmax(0,1fr) 82px}.arena-register-form .arena-primary{grid-column:1/-1}.arena-account,.arena-challenge{padding:12px}.arena-answer-list{grid-template-columns:1fr 1fr}.arena-player-panel{align-items:stretch}.arena-player-panel .arena-primary{flex:1}}
+
+.arena-player-panel[hidden],.arena-register-form[hidden],.arena-challenge[hidden]{display:none!important}
