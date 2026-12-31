@@ -751,7 +751,8 @@ function navigatePage(page,replace=false){
  if(replace)history.replaceState({page:valid},"",hash);else if(location.hash!==hash)history.pushState({page:valid},"",hash);
  $("homeNav").classList.toggle("is-home",valid==="home");
  $("homeNavText").textContent=lang==="ar"?"الرئيسية":lang==="ha"?"Gida":"Home";
- if(valid==="arena")loadArenaLeaderboard();\n if(valid==="shop")loadMarket();
+ if(valid==="arena")loadArenaLeaderboard();
+ if(valid==="shop")loadMarket();
  window.scrollTo({top:0,behavior:"instant"});
 }
 function syncPageFromUrl(){
