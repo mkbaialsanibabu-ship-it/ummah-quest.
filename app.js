@@ -746,11 +746,33 @@ applyMarketLanguage();
 const pageTitles={home:"UMMAH QUEST",arena:"Global Arena",journey:"Quest Map",world:"World Explorer",heroes:"Heroes & Rewards",shop:"Avatar & Vehicle Shop","shop-all":"Marketplace","shop-avatar":"Avatar Studio","shop-clothing":"Clothing Shop","shop-mount":"Horse Stable","shop-vehicle":"Vehicle Garage","shop-owned":"My Collection",progress:"Daily & Achievements",race:"Quran Speed Race",quran:"Quran Quest",knowledge:"Islamic Knowledge Quest",history:"Islamic History Quest",arabic:"Arabic Master Quest",memory:"Memory Match",secret:"Aminu’s Secret Vault",game:"Quest"};
 const gameRoutes=["quran","knowledge","history","arabic","memory"];
 let currentRoute="home",previousRoute=null;
+const dashboardShell=$("dashboardShell"),standalonePage=$("standalonePage");
+let movedPageSection=null,pageSectionPlaceholder=null;
+function restorePageSection(){
+ if(movedPageSection&&pageSectionPlaceholder&&pageSectionPlaceholder.parentNode){
+  pageSectionPlaceholder.parentNode.insertBefore(movedPageSection,pageSectionPlaceholder);
+  pageSectionPlaceholder.remove();
+ }
+ movedPageSection=null;pageSectionPlaceholder=null;
+}
+function isolatePageSection(screen){
+ restorePageSection();
+ standalonePage.replaceChildren();
+ if(screen==="home"||screen==="game"){standalonePage.hidden=true;return;}
+ const section=dashboardShell.querySelector(':scope > section[data-page="'+screen+'"]');
+ if(!section){standalonePage.hidden=true;return;}
+ pageSectionPlaceholder=document.createComment("UMMAH QUEST page return point");
+ section.parentNode.insertBefore(pageSectionPlaceholder,section);
+ movedPageSection=section;
+ standalonePage.appendChild(section);
+ standalonePage.hidden=false;
+}
 function navigatePage(page,replace=false){
  const valid=Object.hasOwn(pageTitles,page)?page:"home";
  const screen=valid.startsWith("shop-")?"shop":gameRoutes.includes(valid)||valid==="secret"||valid==="game"?"game":valid;
  if(!replace&&currentRoute!==valid)previousRoute=currentRoute;
  currentRoute=valid;
+ isolatePageSection(screen);
  document.body.dataset.page=screen;
  document.body.dataset.route=valid;
  const hash=valid==="home"?"#home":"#"+valid;
