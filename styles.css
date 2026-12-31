@@ -598,7 +598,8 @@ body[data-page="arena"] .shell>section:not([data-page="arena"]),
 body[data-page="journey"] .shell>section:not([data-page="journey"]),
 body[data-page="world"] .shell>section:not([data-page="world"]),
 body[data-page="heroes"] .shell>section:not([data-page="heroes"]),
-body[data-page="progress"] .shell>section:not([data-page="progress"]){display:none!important}
+body[data-page="progress"] .shell>section:not([data-page="progress"]),
+body[data-page="race"] .shell>section:not([data-page="race"]){display:none!important}
 body[data-page="game"] .shell{display:none!important}
 body[data-page="game"] #gameModal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#061426;overflow-y:auto}
 body[data-page="game"] #gameModal.hidden{display:none!important}
