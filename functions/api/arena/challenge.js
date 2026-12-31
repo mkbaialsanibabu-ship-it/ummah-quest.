@@ -12,6 +12,11 @@ export async function onRequestPost({ request, env }) {
   const language = body.language === "ar" ? "ar" : "en";
   try {
     const sql = neon(env.DATABASE_URL);
+    const completedToday = await sql`
+      SELECT count(*)::integer AS count FROM arena_score_events
+      WHERE player_id = ${player.id}::uuid AND created_at >= date_trunc('day', now())
+    `;
+    if (completedToday[0].count > 0) return json({ code:"daily_challenge_completed" }, 409);
     const recent = await sql`
       SELECT count(*)::integer AS count FROM arena_attempts
       WHERE player_id = ${player.id}::uuid AND created_at > now() - interval '1 hour'
