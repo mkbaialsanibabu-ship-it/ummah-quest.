@@ -528,7 +528,7 @@ document.querySelectorAll("[data-arena-period]").forEach(btn=>btn.addEventListen
 $("arenaRefresh").addEventListener("click",loadArenaLeaderboard);
 $("arenaCountryFilter").addEventListener("change",loadArenaLeaderboard);
 
-$("gameGrid").addEventListener("click",e=>{const link=e.target.closest("[data-page-link]");if(link){navigatePage(link.dataset.pageLink);return;}const secret=e.target.closest("[data-mystery-open]");if(secret){navigatePage("game");startSecretVault();return;}const card=e.target.closest("[data-game]");if(card){navigatePage("game");startGame(card.dataset.game);}});
+$("gameGrid").addEventListener("click",e=>{const link=e.target.closest("[data-page-link]");if(link){navigatePage(link.dataset.pageLink);return;}const secret=e.target.closest("[data-mystery-open]");if(secret){navigatePage("secret");return;}const card=e.target.closest("[data-game]");if(card){navigatePage(card.dataset.game);}});
 $("closeModal").addEventListener("click",()=>{closeModal();navigatePage("home")});$("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal")){closeModal();navigatePage("home")}});$("nextQuestion").addEventListener("click",next);
 $("languageSelect").addEventListener("change",e=>{stopGuideVoice();lang=e.target.value;applyLanguage()});
 $("soundToggle").addEventListener("click",()=>{state.sound=!state.sound;save();$("soundToggle").textContent=state.sound?"♫":"♪";showToast(t(state.sound?"soundOn":"soundOff"))});
@@ -709,7 +709,7 @@ async function loadMarket(){
 }
 $("marketplace").addEventListener("click",async e=>{
  const filter=e.target.closest("[data-market-filter]");
- if(filter){marketFilter=filter.dataset.marketFilter;renderMarket();return}
+ if(filter){navigatePage("shop-"+filter.dataset.marketFilter);return}
  const buy=e.target.closest("[data-market-buy]"),equip=e.target.closest("[data-market-equip]");
  const button=buy||equip;if(!button||!marketData)return;
  const itemId=button.dataset.marketBuy||button.dataset.marketEquip;
@@ -742,25 +742,32 @@ function applyMarketLanguage(){
 }
 applyMarketLanguage();
 
-// Focused page routing: each major area has its own URL and screen.
-const pageTitles={home:"UMMAH QUEST",arena:"Global Arena",journey:"Quest Map",world:"World Explorer",heroes:"Heroes & Rewards",shop:"Avatar & Vehicle Shop",progress:"Daily & Achievements",game:"Quest"};
+// Every major activity has its own address and isolated screen.
+const pageTitles={home:"UMMAH QUEST",arena:"Global Arena",journey:"Quest Map",world:"World Explorer",heroes:"Heroes & Rewards",shop:"Avatar & Vehicle Shop","shop-all":"Marketplace","shop-avatar":"Avatar Studio","shop-clothing":"Clothing Shop","shop-mount":"Horse Stable","shop-vehicle":"Vehicle Garage","shop-owned":"My Collection",progress:"Daily & Achievements",race:"Quran Speed Race",quran:"Quran Quest",knowledge:"Islamic Knowledge Quest",history:"Islamic History Quest",arabic:"Arabic Master Quest",memory:"Memory Match",secret:"Aminu’s Secret Vault",game:"Quest"};
+const gameRoutes=["quran","knowledge","history","arabic","memory"];
 function navigatePage(page,replace=false){
  const valid=Object.hasOwn(pageTitles,page)?page:"home";
- document.body.dataset.page=valid;
+ const screen=valid.startsWith("shop-")?"shop":gameRoutes.includes(valid)||valid==="secret"||valid==="game"?"game":valid;
+ document.body.dataset.page=screen;
  const hash=valid==="home"?"#home":"#"+valid;
  if(replace)history.replaceState({page:valid},"",hash);else if(location.hash!==hash)history.pushState({page:valid},"",hash);
  $("homeNav").classList.toggle("is-home",valid==="home");
- $("homeNavText").textContent=lang==="ar"?"الرئيسية":lang==="ha"?"Gida":"Home";
+ $("homeNavText").textContent=lang==="ar"?"الرئيسية":"Home";
  if(valid==="arena")loadArenaLeaderboard();
- if(valid==="shop")loadMarket();
+ if(screen==="shop"){
+  marketFilter=valid.startsWith("shop-")?valid.slice(5):"all";
+  if(marketData)renderMarket();
+  loadMarket();
+ }
+ if(gameRoutes.includes(valid))startGame(valid);
+ if(valid==="secret")startSecretVault();
  window.scrollTo({top:0,behavior:"instant"});
 }
 function syncPageFromUrl(){
  const page=(location.hash||"#home").slice(1);
- if(["arena","journey","world","heroes","shop","progress"].includes(page)){navigatePage(page,true);return;}
- navigatePage("home",true);
+ navigatePage(Object.hasOwn(pageTitles,page)?page:"home",true);
 }
 $("homeNav").addEventListener("click",()=>{if(document.body.dataset.page==="game")closeModal();navigatePage("home");});
 window.addEventListener("popstate",syncPageFromUrl);
-window.addEventListener("hashchange",()=>{const page=(location.hash||"#home").slice(1);if(page!=="game")navigatePage(["arena","journey","world","heroes","shop","progress"].includes(page)?page:"home",true);});
+window.addEventListener("hashchange",syncPageFromUrl);
 syncPageFromUrl();
