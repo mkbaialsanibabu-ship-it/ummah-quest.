@@ -71,10 +71,41 @@
       <button class="game-card" data-game="memory"><span class="game-number">05 / BRAIN</span><span class="game-symbol">▦</span><span class="game-title" data-i18n="memoryTitle">Ƙwaƙwalwa</span><span class="game-desc" data-i18n="memoryDesc">Haɗa kalma da ma'anarta.</span><span class="game-bottom"><span data-i18n="playNow">Fara wasa</span><b>↗</b></span></button>
       <button class="game-card mystery-card" type="button" data-mystery-open><span class="game-number">06 / DAILY SECRET</span><span class="game-symbol">✧</span><span class="game-title">Aminu’s Secret Vault</span><span class="game-desc">Solve today’s hidden knowledge puzzle.</span><span class="game-bottom"><span>Unlock today’s secret</span><b>↗</b></span></button>
       <button class="game-card arena-card" type="button" data-open-arena><span class="game-number">07 / GLOBAL</span><span class="game-symbol">◎</span><span class="game-title" data-i18n="arenaTitle">Global Arena</span><span class="game-desc" data-i18n="arenaDesc">Compete with players worldwide.</span><span class="coming-soon" data-i18n="comingSoon">OPEN ARENA</span></button>
+      <button class="game-card utility-card market-entry-card" type="button" data-page-link="shop"><span class="game-number">08 / MARKET</span><span class="game-symbol">🐎</span><span class="game-title">Avatar & Vehicle Shop</span><span class="game-desc">Customize your hero and collect rides.</span><span class="game-bottom"><span>Visit shop</span><b>↗</b></span></button>
       <button class="game-card utility-card" type="button" data-page-link="journey"><span class="game-number">08 / JOURNEY</span><span class="game-symbol">🗺</span><span class="game-title">Quest Map</span><span class="game-desc">Your chapters and story progress.</span><span class="game-bottom"><span>Explore</span><b>↗</b></span></button>
       <button class="game-card utility-card" type="button" data-page-link="world"><span class="game-number">09 / WORLD</span><span class="game-symbol">🌍</span><span class="game-title">World Explorer</span><span class="game-desc">Discover new regions and challenges.</span><span class="game-bottom"><span>Explore</span><b>↗</b></span></button>
       <button class="game-card utility-card" type="button" data-page-link="heroes"><span class="game-number">10 / HEROES</span><span class="game-symbol">🏅</span><span class="game-title">Heroes & Rewards</span><span class="game-desc">Choose heroes and collect rewards.</span><span class="game-bottom"><span>Explore</span><b>↗</b></span></button>
       <button class="game-card utility-card" type="button" data-page-link="progress"><span class="game-number">11 / PROGRESS</span><span class="game-symbol">✦</span><span class="game-title">Daily & Achievements</span><span class="game-desc">Track your daily quest and badges.</span><span class="game-bottom"><span>View progress</span><b>↗</b></span></button>
+    </section>
+    <section class="marketplace-page panel" data-page="shop" id="marketplace" aria-labelledby="marketHeading">
+      <div class="market-hero">
+        <div><span class="market-kicker">UMMAH QUEST · PERSONAL COLLECTION</span><h2 id="marketHeading">Avatar & Vehicle Marketplace</h2><p id="marketIntro">Build your hero. Choose your style. Travel your own way.</p></div>
+        <div class="market-balance"><small id="marketBalanceLabel">VERIFIED ARENA XP</small><strong id="marketBalance">0 XP</strong></div>
+      </div>
+      <div class="market-preview-grid">
+        <article class="market-preview-card">
+          <div class="market-preview-title"><span id="marketAvatarLabel">MY AVATAR</span><b id="marketAvatarName">Desert Scout</b></div>
+          <div class="market-avatar-stage"><div class="market-avatar-halo"></div><div class="market-avatar-body" id="marketAvatarBody">🧑🏽‍🎓</div><span class="market-avatar-outfit" id="marketAvatarOutfit">🥻</span><span class="market-avatar-head" id="marketAvatarHead"> </span><span class="market-avatar-accessory" id="marketAvatarAccessory"> </span></div>
+          <div class="market-equipped-line" id="marketEquippedText">Your selected look</div>
+        </article>
+        <article class="market-preview-card market-ride-card">
+          <div class="market-preview-title"><span id="marketRideLabel">MY RIDE</span><b id="marketRideName">On foot</b></div>
+          <div class="market-ride-stage"><div class="market-ride-glow"></div><span id="marketRideIcon">🚶</span></div>
+          <div class="market-equipped-line" id="marketRideDescription">Choose a horse or vehicle from the shop.</div>
+        </article>
+      </div>
+      <div class="market-section-heading"><div><span class="market-kicker" id="marketShopKicker">THE MARKET</span><h3 id="marketShopTitle">Shop your next upgrade</h3></div><span id="marketOwnedCount" class="market-owned-count">0 owned</span></div>
+      <div class="market-filters" role="group" aria-label="Marketplace categories">
+        <button type="button" class="market-filter active" data-market-filter="all">All</button>
+        <button type="button" class="market-filter" data-market-filter="avatar">Avatars</button>
+        <button type="button" class="market-filter" data-market-filter="clothing">Clothing</button>
+        <button type="button" class="market-filter" data-market-filter="mount">Horses</button>
+        <button type="button" class="market-filter" data-market-filter="vehicle">Vehicles</button>
+        <button type="button" class="market-filter" data-market-filter="owned">My collection</button>
+      </div>
+      <div class="market-status" id="marketStatus" role="status" aria-live="polite">Connect to Global Arena to open your personal shop.</div>
+      <div class="market-grid" id="marketItems"></div>
+      <p class="market-footnote" id="marketFootnote">Items are saved to your player account. Earn verified XP in Global Arena to shop.</p>
     </section>
     <section class="arena-section panel" data-page="arena" id="globalArena" aria-labelledby="arenaHeading">
       <div class="section-heading"><div><div class="eyebrow muted" id="arenaEyebrow">INTERNATIONAL COMPETITION</div><h2 id="arenaHeading">Global Arena</h2></div><span class="section-note" id="arenaSubtitle">A fair place to compete and represent your country</span></div>
