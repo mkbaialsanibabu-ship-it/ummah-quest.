@@ -1067,3 +1067,53 @@ body[data-page="shop"] .shell>section:not([data-page="shop"]){display:none!impor
  .market-item-info{padding:8px 8px 5px}.market-item-info>strong{font-size:11px}.market-item-info>p{font-size:8px}
  .market-item-action{padding:7px 8px 8px}.market-buy,.market-equip{min-height:35px;font-size:8px}
 }
+
+
+/* Independent full-screen pages: hide the dashboard chrome and show only the selected destination. */
+body:not([data-page="home"]){min-height:100dvh;background:#f4f8f5}
+body:not([data-page="home"]) .ambient{display:none}
+body:not([data-page="home"]) .topbar{
+ width:100%;max-width:none;height:62px;min-height:62px;padding:0 16px;
+ position:sticky;top:0;z-index:1200;background:#ffffff;
+ border-bottom:1px solid #dce9e1;box-shadow:0 3px 14px #173d3010;
+}
+body:not([data-page="home"]) .topbar .brand,
+body:not([data-page="home"]) .topbar .xp-pill,
+body:not([data-page="home"]) .topbar #soundToggle{display:none!important}
+body:not([data-page="home"]) .top-actions{width:100%;justify-content:space-between}
+body:not([data-page="home"]) .home-nav-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-height:40px;padding:0 15px;border:1px solid #cfe1d5;border-radius:12px;
+ background:linear-gradient(145deg,#fff,#edf6ef);color:#15523f;
+ font:850 12px "DM Sans",sans-serif;box-shadow:0 3px 9px #174b3c12;cursor:pointer
+}
+body:not([data-page="home"]) #languageSelect{background:#f4f8f5;color:#174b3c;border-color:#d5e5db}
+body:not([data-page="home"]) .shell{
+ width:100%;max-width:none;min-height:calc(100dvh - 62px);
+ margin:0;padding:clamp(14px,3vw,34px) clamp(14px,4vw,54px) 34px;
+}
+body:not([data-page="home"]) .shell>section[data-page]{
+ width:100%;max-width:1240px;margin-left:auto;margin-right:auto;
+}
+body[data-page="game"] .shell{display:none!important}
+body[data-page="game"] #gameModal{
+ position:fixed;inset:62px 0 0;z-index:1100;display:block;
+ padding:0;background:#f4f8f5;overflow-y:auto;
+}
+body[data-page="game"] #gameModal.hidden{display:none!important}
+body[data-page="game"] #gameModal .game-modal{
+ width:100%;max-width:none;height:auto;min-height:calc(100dvh - 62px);
+ max-height:none;margin:0;padding:clamp(18px,4vw,42px);
+ border:0;border-radius:0;box-shadow:none;overflow:visible;
+}
+body[data-page="game"] #gameModal .close-btn{display:none!important}
+body[data-page="game"] #gameModal .modal-footer{
+ position:sticky;bottom:0;padding:14px 0 8px;
+ background:linear-gradient(180deg,#10282400,#102824 25%);
+}
+@media(max-width:700px){
+ body:not([data-page="home"]) .topbar{height:58px;min-height:58px;padding:0 12px}
+ body:not([data-page="home"]) .shell{min-height:calc(100dvh - 58px);padding:13px 11px 24px}
+ body[data-page="game"] #gameModal{inset:58px 0 0}
+ body[data-page="game"] #gameModal .game-modal{min-height:calc(100dvh - 58px);padding:18px 14px 22px}
+}
