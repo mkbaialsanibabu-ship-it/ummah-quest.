@@ -1117,3 +1117,21 @@ body[data-page="game"] #gameModal .modal-footer{
  body[data-page="game"] #gameModal{inset:58px 0 0}
  body[data-page="game"] #gameModal .game-modal{min-height:calc(100dvh - 58px);padding:18px 14px 22px}
 }
+
+
+/* True standalone page mounting: move the chosen page out of the dashboard DOM flow. */
+body:not([data-page="home"]) #dashboardShell{display:none!important}
+#standalonePage[hidden]{display:none!important}
+body:not([data-page="home"]):not([data-page="game"]) #standalonePage{
+ display:block;width:100%;max-width:none;min-height:calc(100dvh - 62px);
+ margin:0;padding:clamp(14px,3vw,34px) clamp(14px,4vw,54px) 34px;
+ background:#f4f8f5;
+}
+body:not([data-page="home"]):not([data-page="game"]) #standalonePage>section{
+ width:100%;max-width:1240px;margin-left:auto;margin-right:auto;
+}
+@media(max-width:700px){
+ body:not([data-page="home"]):not([data-page="game"]) #standalonePage{
+  min-height:calc(100dvh - 58px);padding:13px 11px 24px;
+ }
+}
