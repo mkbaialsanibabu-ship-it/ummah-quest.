@@ -279,7 +279,7 @@ makeBilingualQuestion("According to the common Madani mushaf numbering, how many
 makeBilingualQuestion("How many verses are in Surah Al-Fatihah?","كم عدد آيات سورة الفاتحة؟",["5","6","7","8"],["٥","٦","٧","٨"],2,"Qur'an 1:1–7"),
 makeBilingualQuestion("How many verses are in Surah Al-Kawthar?","كم عدد آيات سورة الكوثر؟",["3","4","5","6"],["٣","٤","٥","٦"],0,"Qur'an 108:1–3"),
 makeBilingualQuestion("How many verses are in Surah Al-Ikhlas?","كم عدد آيات سورة الإخلاص؟",["3","4","5","6"],["٣","٤","٥","٦"],1,"Qur'an 112:1–4"),
-makeBilingualQuestion("How many verses are in Surah Al-Mulk?","كم عدد آيات سورة الملك؟",[" twenty-nine (29)","30","31","32"],["٢٩","٣٠","٣١","٣٢"],1,"Qur'an 67:1–30"),
+makeBilingualQuestion("How many verses are in Surah Al-Mulk?","كم عدد آيات سورة الملك؟",["29","30","31","32"],["٢٩","٣٠","٣١","٣٢"],1,"Qur'an 67:1–30"),
 makeBilingualQuestion("How many verses are in Surah Al-Asr?","كم عدد آيات سورة العصر؟",["3","4","5","6"],["٣","٤","٥","٦"],0,"Qur'an 103:1–3"),
 makeBilingualQuestion("How many verses are in Surah Al-Fil?","كم عدد آيات سورة الفيل؟",["4","5","6","7"],["٤","٥","٦","٧"],1,"Qur'an 105:1–5"),
 makeBilingualQuestion("How many verses are in Surah Quraysh?","كم عدد آيات سورة قريش؟",["3","4","5","6"],["٣","٤","٥","٦"],1,"Qur'an 106:1–4"),
