@@ -588,3 +588,21 @@ footer{color:#9db5d0;border-color:#a9d7ff26}
  .game-card:hover{transform:none}
  .hero-art .orbit{opacity:.65}
 }
+
+
+/* Dedicated, uncluttered app pages */
+.home-nav-btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 13px;border-radius:12px;border:1px solid #a9d7ff55;background:linear-gradient(145deg,#244967,#142d49);color:#e9fff7;font-weight:800;font-size:12px;box-shadow:inset 0 1px 0 #ffffff25,0 5px 12px #02091644}
+.home-nav-btn.is-home{opacity:.55}
+body[data-page="home"] .shell>section:not([data-page="home"]),
+body[data-page="arena"] .shell>section:not([data-page="arena"]),
+body[data-page="journey"] .shell>section:not([data-page="journey"]),
+body[data-page="world"] .shell>section:not([data-page="world"]),
+body[data-page="heroes"] .shell>section:not([data-page="heroes"]),
+body[data-page="progress"] .shell>section:not([data-page="progress"]){display:none!important}
+body[data-page="game"] .shell{display:none!important}
+body[data-page="game"] #gameModal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#061426;overflow-y:auto}
+body[data-page="game"] #gameModal.hidden{display:none!important}
+body[data-page="game"] .game-modal{width:min(760px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;border-radius:25px;padding:clamp(20px,4vw,38px)}
+body[data-page="game"] .topbar{position:sticky;top:0;z-index:1001}
+.utility-card{min-height:190px}
+@media(max-width:700px){.home-nav-btn{min-height:36px;padding:7px 10px;font-size:11px}.top-actions{gap:7px}}
