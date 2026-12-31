@@ -45,10 +45,13 @@ export async function onRequestPost({ request, env }) {
       RETURNING id
     `;
     if (!claimed.length) return json({ code:"attempt_already_submitted" }, 409);
-    await sql`
+    const scoreRows = await sql`
       INSERT INTO arena_score_events (player_id, challenge_id, points, verified)
       VALUES (${player.id}::uuid, ${attemptId}, ${points}, TRUE)
+      ON CONFLICT (player_id, challenge_day) WHERE verified = TRUE DO NOTHING
+      RETURNING id
     `;
+    if (!scoreRows.length) return json({ code:"daily_challenge_completed" }, 409);
     return json({ submitted:true, correct, total:5, points, player:{ display_name:player.display_name, country_code:player.country_code } });
   } catch {
     return json({ code:"submission_unavailable" }, 503);
