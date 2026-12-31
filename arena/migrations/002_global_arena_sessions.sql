@@ -20,3 +20,10 @@ CREATE TABLE IF NOT EXISTS arena_attempts (
 );
 CREATE INDEX IF NOT EXISTS arena_attempts_player_created_idx
   ON arena_attempts (player_id, created_at DESC);
+
+ALTER TABLE arena_score_events
+  ADD COLUMN IF NOT EXISTS challenge_day date NOT NULL DEFAULT ((now() AT TIME ZONE 'UTC')::date);
+
+CREATE UNIQUE INDEX IF NOT EXISTS arena_one_verified_score_per_player_day_idx
+  ON arena_score_events (player_id, challenge_day)
+  WHERE verified = true;
