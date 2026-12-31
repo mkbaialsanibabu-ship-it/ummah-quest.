@@ -29,3 +29,26 @@ CREATE INDEX IF NOT EXISTS arena_score_events_player_idx
 
 CREATE INDEX IF NOT EXISTS arena_players_country_idx
   ON arena_players (country_code, status);
+
+-- Private guest sessions use hashed random bearer tokens; raw tokens exist only in HttpOnly cookies.
+CREATE TABLE IF NOT EXISTS arena_sessions (
+  token_hash char(64) PRIMARY KEY,
+  player_id uuid NOT NULL REFERENCES arena_players(id) ON DELETE CASCADE,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS arena_sessions_expiry_idx ON arena_sessions (expires_at);
+
+-- Challenge questions and answer keys are stored server-side. The answer key is never sent to clients.
+CREATE TABLE IF NOT EXISTS arena_attempts (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  player_id uuid NOT NULL REFERENCES arena_players(id) ON DELETE CASCADE,
+  question_payload jsonb NOT NULL,
+  answer_key jsonb NOT NULL,
+  points integer NOT NULL DEFAULT 0 CHECK (points BETWEEN 0 AND 100),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz NOT NULL,
+  completed_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS arena_attempts_player_created_idx
+  ON arena_attempts (player_id, created_at DESC);
