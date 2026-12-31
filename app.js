@@ -223,7 +223,7 @@ function showChapter(i){
  const btn=$("startChapter");if(btn)btn.addEventListener("click",()=>startGame(s.game,i));
 }
 $("questMap").addEventListener("click",e=>{const node=e.target.closest("[data-stage]");if(node&&!node.disabled)showChapter(+node.dataset.stage)});
-function applyLanguage(){renderArenaLanguage();renderHeroes();renderWorld();renderQuestMap();if($("questDetail"))showChapter(0);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);el.innerHTML=v});$("languageSelect").value=lang;renderStats()}
+function applyLanguage(){renderArenaLanguage();renderHeroes();renderWorld();renderQuestMap();if($("questDetail"))showChapter(0);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);el.innerHTML=v});$("languageSelect").value=lang;renderStats();if(typeof applyRaceLanguage==="function")applyRaceLanguage()}
 function showToast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
 function playTone(ok){if(!state.sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:220;g.gain.setValueAtTime(.06,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.start();o.stop(c.currentTime+.18)}catch(e){}}
 
@@ -379,6 +379,100 @@ async function loadArenaLeaderboard(){
  }catch(error){status.textContent=arenaText("offline");}
 }
 function openGlobalArena(){navigatePage("arena");loadArenaLeaderboard();}
+
+/* Qur'an Speed Race — local AI rivals, XP shop and fast-answer running. */
+const raceCopy={
+ en:{kicker:"LIVE RACE ARENA",title:"Qur'an Speed Race",subtitle:"Answer quickly. Race to the finish. Reach your home first.",round:"THE LONG ROAD HOME",distance:"FINISH · 1,800 M",home:"HOME",ready:"READY WHEN YOU ARE",start:"START THE RACE",boost:"Speed Boost",boostDesc:"Double your running power · 50 XP",extra:"Extra Question",extraDesc:"Add one more question · 30 XP",wallet:"YOUR XP",question:"RACE QUESTION",press:"Press Start to begin",readyQ:"Ready to race for your home?",hint:"Choose the correct answer as quickly as you can.",ai:"Rivals shown here are AI racers. Online player races can be added when live race matchmaking is connected.",running:"RACE IN PROGRESS",correct:"Correct! Keep running!",wrong:"Not quite. Try another answer.",boostOn:"Speed boost activated!",boostUsed:"Boost already active.",extraOn:"One extra question added!",poor:"Not enough XP.",win:"YOU REACHED HOME FIRST!",lose:"A rival reached home first. Try again!",finish:"RACE FINISHED",questionOf:"Question",meters:"M",lead:"YOU",already:"Race is already running."},
+ ar:{kicker:"ساحة السباق المباشر",title:"سباق القرآن السريع",subtitle:"أجب بسرعة. تسابق نحو النهاية. كن أول من يصل إلى منزلك.",round:"الطريق الطويل إلى المنزل",distance:"النهاية · ١٨٠٠ م",home:"المنزل",ready:"استعد عندما تشاء",start:"ابدأ السباق",boost:"تعزيز السرعة",boostDesc:"ضاعف قوة الجري · ٥٠ نقطة",extra:"سؤال إضافي",extraDesc:"أضف سؤالاً آخر · ٣٠ نقطة",wallet:"نقاطك",question:"سؤال السباق",press:"اضغط ابدأ للانطلاق",readyQ:"هل أنت مستعد للسباق إلى منزلك؟",hint:"اختر الإجابة الصحيحة بأسرع ما تستطيع.",ai:"المتسابقون هنا شخصيات ذكاء اصطناعي. يمكن إضافة سباق اللاعبين الحقيقيين عند ربط المطابقة المباشرة.",running:"السباق مستمر",correct:"إجابة صحيحة! واصل الجري!",wrong:"ليست صحيحة. حاول مرة أخرى.",boostOn:"تم تفعيل تعزيز السرعة!",boostUsed:"التعزيز مفعل بالفعل.",extraOn:"تمت إضافة سؤال إضافي!",poor:"نقاطك غير كافية.",win:"وصلت إلى المنزل أولاً!",lose:"وصل أحد المنافسين إلى المنزل أولاً. حاول مجدداً!",finish:"انتهى السباق",questionOf:"السؤال",meters:"م",lead:"أنت",already:"السباق جارٍ بالفعل."}
+};
+function raceText(key){return (raceCopy[lang==="ar"?"ar":"en"]||raceCopy.en)[key]||raceCopy.en[key]||key}
+let raceRun=null,raceTicker=null;
+const raceRivals=[{name:"ZAYD",speed:25},{name:"MARYAM",speed:23},{name:"HAMZA",speed:27}];
+function raceSetText(id,key){const el=$(id);if(el)el.textContent=raceText(key)}
+function raceRenderWallet(){if($("raceWallet"))$("raceWallet").textContent=state.xp;if($("raceBoost"))$("raceBoost").disabled=!raceRun||raceRun.finished||state.xp<50;if($("raceExtra"))$("raceExtra").disabled=!raceRun||raceRun.finished||state.xp<30}
+function raceRenderProgress(){
+ if(!raceRun)return;
+ const total=raceRun.distance,all=[raceRun.player,...raceRun.bots];
+ all.forEach((runner,i)=>{const pct=Math.min(100,runner.meters/total*100),el=$(i===0?"raceYou":"raceBot"+(i-1)),label=$(i===0?"raceYouPct":"raceBot"+(i-1)+"Pct");if(el)el.style.left="calc("+pct+"% - 15px)";if(label)label.textContent=Math.floor(pct)+"%";});
+ const leader=all.reduce((a,b)=>b.meters>a.meters?b:a);
+ $("raceLeadStatus").textContent=Math.min(total,Math.floor(raceRun.player.meters))+" "+raceText("meters")+" / "+total+" "+raceText("meters");
+ $("raceRaceStatus").textContent=raceRun.finished?raceText("finish"):raceText("running")+" · "+(leader===raceRun.player?raceText("lead"):leader.name);
+}
+function raceRenderQuestion(){
+ if(!raceRun||raceRun.finished)return;
+ const q=raceRun.questions[raceRun.index];
+ $("raceQuestionLabel").textContent=raceText("question")+" "+(raceRun.index+1);
+ $("raceQuestionCount").textContent=raceText("questionOf")+" "+(raceRun.index+1)+" / "+raceRun.questions.length;
+ $("raceQuestion").textContent=tr(q.q);
+ $("raceAnswers").innerHTML=q.a.map((a,i)=>'<button type="button" class="race-answer" data-race-answer="'+i+'">'+tr(a)+'</button>').join("");
+ $("raceFeedback").textContent=raceText("hint");
+}
+function raceFinish(won){
+ if(!raceRun||raceRun.finished)return;
+ raceRun.finished=true;
+ if(raceTicker){clearInterval(raceTicker);raceTicker=null;}
+ $("raceQuestion").textContent=won?raceText("win"):raceText("lose");
+ $("raceAnswers").innerHTML='<button type="button" class="race-start" id="raceRestart">'+raceText("start")+'</button>';
+ $("raceRestart").addEventListener("click",startSpeedRace);
+ $("raceFeedback").textContent=raceText("finish");
+ raceRenderProgress();raceRenderWallet();
+}
+function raceTick(){
+ if(!raceRun||raceRun.finished)return;
+ raceRun.bots.forEach(bot=>bot.meters+=bot.speed*(.88+Math.random()*.24));
+ raceRun.player.meters+=raceRun.boostTicks>0?20:10;
+ if(raceRun.boostTicks>0)raceRun.boostTicks--;
+ raceRenderProgress();
+ if(raceRun.player.meters>=raceRun.distance){raceFinish(true);return;}
+ if(raceRun.bots.some(bot=>bot.meters>=raceRun.distance)){raceFinish(false);return;}
+}
+function startSpeedRace(){
+ if(raceTicker){clearInterval(raceTicker);raceTicker=null;}
+ const pool=[...bank.quran,...quranAdvancedBank].sort(()=>Math.random()-.5);
+ raceRun={distance:1800,player:{meters:0},bots:raceRivals.map(x=>({name:x.name,meters:0,speed:x.speed})),questions:pool.slice(0,10),index:0,boostTicks:0,extraUsed:false,finished:false};
+ $("raceDistance").textContent=raceText("distance");$("raceHomeLabel").textContent=raceText("home");$("raceRoundLabel").textContent=raceText("round");
+ raceRenderProgress();raceRenderWallet();raceRenderQuestion();
+ raceTicker=setInterval(raceTick,1000);
+}
+$("raceStart").addEventListener("click",startSpeedRace);
+$("raceAnswers").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-race-answer]");
+ if(!btn||!raceRun||raceRun.finished)return;
+ const chosen=+btn.dataset.raceAnswer,q=raceRun.questions[raceRun.index];
+ if(chosen!==q.correct){btn.classList.add("race-wrong");$("raceFeedback").textContent=raceText("wrong");return;}
+ const gain=raceRun.boostTicks>0?340:180;
+ raceRun.player.meters+=gain;
+ $("raceFeedback").textContent=raceText("correct")+" +"+gain+" "+raceText("meters");
+ raceRenderProgress();
+ if(raceRun.player.meters>=raceRun.distance){raceFinish(true);return;}
+ if(raceRun.bots.some(bot=>bot.meters>=raceRun.distance)){raceFinish(false);return;}
+ raceRun.index++;
+ if(raceRun.index>=raceRun.questions.length){raceRun.questions.push(...[...bank.quran,...quranAdvancedBank].sort(()=>Math.random()-.5).slice(0,3));}
+ raceRenderQuestion();
+});
+$("raceBoost").addEventListener("click",()=>{
+ if(!raceRun||raceRun.finished)return;
+ if(raceRun.boostTicks>0){$("raceFeedback").textContent=raceText("boostUsed");return;}
+ if(state.xp<50){$("raceFeedback").textContent=raceText("poor");return;}
+ state.xp-=50;raceRun.boostTicks=10;save();raceRenderWallet();$("raceFeedback").textContent=raceText("boostOn");
+});
+$("raceExtra").addEventListener("click",()=>{
+ if(!raceRun||raceRun.finished||raceRun.extraUsed)return;
+ if(state.xp<30){$("raceFeedback").textContent=raceText("poor");return;}
+ state.xp-=30;raceRun.extraUsed=true;raceRun.distance+=180;
+ raceRun.questions.push(...[...bank.quran,...quranAdvancedBank].sort(()=>Math.random()-.5).slice(0,1));
+ save();$("raceExtra").disabled=true;$("raceDistance").textContent=lang==="ar"?"النهاية · "+raceRun.distance+" م":"FINISH · "+raceRun.distance+" M";
+ raceRenderWallet();$("raceFeedback").textContent=raceText("extraOn");
+});
+function applyRaceLanguage(){
+ ["kicker","title","subtitle","round","distance","home","ready","start","boost","boostDesc","extra","extraDesc","wallet","question","press","readyQ","hint","ai"].forEach(key=>raceSetText("race"+key[0].toUpperCase()+key.slice(1),key));
+ if($("raceStart"))$("raceStart").textContent=raceText("start");
+ if(raceRun&&!raceRun.finished)raceRenderQuestion();
+ if(raceRun)raceRenderProgress();
+ raceRenderWallet();
+}
+applyRaceLanguage();
+
 $("gameGrid").addEventListener("click",e=>{if(e.target.closest("[data-open-arena]"))openGlobalArena()});
 document.querySelectorAll("[data-arena-period]").forEach(btn=>btn.addEventListener("click",()=>{arenaPeriod=btn.dataset.arenaPeriod;document.querySelectorAll("[data-arena-period]").forEach(b=>b.classList.toggle("active",b===btn));loadArenaLeaderboard()}));
 $("arenaRefresh").addEventListener("click",loadArenaLeaderboard);
