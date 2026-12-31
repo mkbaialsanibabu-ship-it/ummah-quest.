@@ -529,7 +529,7 @@ $("arenaRefresh").addEventListener("click",loadArenaLeaderboard);
 $("arenaCountryFilter").addEventListener("change",loadArenaLeaderboard);
 
 $("gameGrid").addEventListener("click",e=>{const link=e.target.closest("[data-page-link]");if(link){navigatePage(link.dataset.pageLink);return;}const secret=e.target.closest("[data-mystery-open]");if(secret){navigatePage("secret");return;}const card=e.target.closest("[data-game]");if(card){navigatePage(card.dataset.game);}});
-$("closeModal").addEventListener("click",()=>{closeModal();navigatePage("home")});$("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal")){closeModal();navigatePage("home")}});$("nextQuestion").addEventListener("click",next);
+$("closeModal").addEventListener("click",()=>{closeModal();goBackPage()});$("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal")){closeModal();goBackPage()}});$("nextQuestion").addEventListener("click",next);
 $("languageSelect").addEventListener("change",e=>{stopGuideVoice();lang=e.target.value;applyLanguage()});
 $("soundToggle").addEventListener("click",()=>{state.sound=!state.sound;save();$("soundToggle").textContent=state.sound?"♫":"♪";showToast(t(state.sound?"soundOn":"soundOff"))});
 function updateStreak(){const today=new Date().toISOString().slice(0,10);if(state.lastDay!==today){const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);state.streak=state.lastDay===yesterday?state.streak+1:1;state.lastDay=today;save()}}
@@ -745,14 +745,19 @@ applyMarketLanguage();
 // Every major activity has its own address and isolated screen.
 const pageTitles={home:"UMMAH QUEST",arena:"Global Arena",journey:"Quest Map",world:"World Explorer",heroes:"Heroes & Rewards",shop:"Avatar & Vehicle Shop","shop-all":"Marketplace","shop-avatar":"Avatar Studio","shop-clothing":"Clothing Shop","shop-mount":"Horse Stable","shop-vehicle":"Vehicle Garage","shop-owned":"My Collection",progress:"Daily & Achievements",race:"Quran Speed Race",quran:"Quran Quest",knowledge:"Islamic Knowledge Quest",history:"Islamic History Quest",arabic:"Arabic Master Quest",memory:"Memory Match",secret:"Aminu’s Secret Vault",game:"Quest"};
 const gameRoutes=["quran","knowledge","history","arabic","memory"];
+let currentRoute="home",previousRoute=null;
 function navigatePage(page,replace=false){
  const valid=Object.hasOwn(pageTitles,page)?page:"home";
  const screen=valid.startsWith("shop-")?"shop":gameRoutes.includes(valid)||valid==="secret"||valid==="game"?"game":valid;
+ if(currentRoute!==valid)previousRoute=currentRoute;
+ currentRoute=valid;
  document.body.dataset.page=screen;
+ document.body.dataset.route=valid;
  const hash=valid==="home"?"#home":"#"+valid;
  if(replace)history.replaceState({page:valid},"",hash);else if(location.hash!==hash)history.pushState({page:valid},"",hash);
  $("homeNav").classList.toggle("is-home",valid==="home");
- $("homeNavText").textContent=lang==="ar"?"الرئيسية":"Home";
+ $("homeNavText").textContent=valid==="home"?(lang==="ar"?"الرئيسية":"Home"):(lang==="ar"?"رجوع":"Back");
+ $("homeNav").setAttribute("aria-label",valid==="home"?"Home":"Back to previous page");
  if(valid==="arena")loadArenaLeaderboard();
  if(screen==="shop"){
   marketFilter=valid.startsWith("shop-")?valid.slice(5):"all";
@@ -763,11 +768,15 @@ function navigatePage(page,replace=false){
  if(valid==="secret")startSecretVault();
  window.scrollTo({top:0,behavior:"instant"});
 }
+function goBackPage(){
+ if(previousRoute&&previousRoute!==currentRoute){history.back();return;}
+ if(currentRoute!=="home"){navigatePage("home");return;}
+}
 function syncPageFromUrl(){
  const page=(location.hash||"#home").slice(1);
  navigatePage(Object.hasOwn(pageTitles,page)?page:"home",true);
 }
-$("homeNav").addEventListener("click",()=>{if(document.body.dataset.page==="game")closeModal();navigatePage("home");});
+$("homeNav").addEventListener("click",goBackPage);
 window.addEventListener("popstate",syncPageFromUrl);
 window.addEventListener("hashchange",syncPageFromUrl);
 syncPageFromUrl();
