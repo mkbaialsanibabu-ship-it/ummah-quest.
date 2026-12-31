@@ -831,7 +831,10 @@ function goBackPage(){
 }
 function syncPageFromUrl(){
  const page=(location.hash||"#home").slice(1);
- navigatePage(Object.hasOwn(pageTitles,page)?page:"home",true);
+ // "game" is an internal modal state, never a standalone route. If an old
+ // bookmark or stale hash points here, recover to the visible home screen.
+ const safePage=Object.hasOwn(pageTitles,page)&&page!=="game"?page:"home";
+ navigatePage(safePage,true);
 }
 $("homeNav").addEventListener("click",goBackPage);
 window.addEventListener("popstate",syncPageFromUrl);
