@@ -928,7 +928,7 @@ body[data-page="game"] .modal-footer{position:sticky;bottom:-1px;padding-top:14p
 .vault-intro strong{color:#624716;font-size:13px}.vault-intro p{margin:5px 0 0;color:#806c49;font-size:11px;line-height:1.55}
 .vault-question{font-size:clamp(18px,3vw,23px);font-weight:850;line-height:1.45;color:#173d32;margin:18px 0}
 .vault-hints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
-.vault-hint{min-height:42px;padding:8px 5px;border:1px solid #dec88f;border-radius:11px;background:#fff8e7;color:#805c1e;font:800 10px inherit;cursor:pointer}
+.vault-hint{min-height:42px;padding:8px 5px;border:1px solid #dec88f;border-radius:11px;background:#fff8e7;color:#805c1e;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer}
 .vault-hint:disabled{opacity:.45;cursor:default}
 .vault-clue-list{display:grid;gap:7px}
 .vault-clue{margin:0;padding:10px 12px;border-radius:10px;background:#f2f7f2;border-left:3px solid #c49a49;color:#38584a;font-size:12px;line-height:1.5}
