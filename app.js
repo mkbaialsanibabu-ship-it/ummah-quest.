@@ -749,7 +749,7 @@ let currentRoute="home",previousRoute=null;
 function navigatePage(page,replace=false){
  const valid=Object.hasOwn(pageTitles,page)?page:"home";
  const screen=valid.startsWith("shop-")?"shop":gameRoutes.includes(valid)||valid==="secret"||valid==="game"?"game":valid;
- if(currentRoute!==valid)previousRoute=currentRoute;
+ if(!replace&&currentRoute!==valid)previousRoute=currentRoute;
  currentRoute=valid;
  document.body.dataset.page=screen;
  document.body.dataset.route=valid;
