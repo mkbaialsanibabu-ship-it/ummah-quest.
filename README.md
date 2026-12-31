@@ -23,7 +23,7 @@ Open index.html in a browser, or serve the folder with any static web server. No
 
 - The live leaderboard reads only verified score events from Neon Postgres. Daily, weekly, all-time and country filters are available.
 - Guest player profiles are created server-side. A random session token is stored only as a SHA-256 hash in Neon and sent to the browser in a Secure, HttpOnly, SameSite cookie.
-- The server issues five-question challenges from its private question bank. Correct answers remain server-side; the submit endpoint checks every answer, expires attempts after 15 minutes, prevents re-use, and calculates the score itself.
+- The server issues five-question challenges from its private question bank. Correct answers remain server-side; the submit endpoint checks every answer, expires attempts after 15 minutes, prevents re-use, calculates the score itself, and enforces one verified score per player per UTC day.
 - The score API never accepts a client-supplied XP total. Only a completed server-validated attempt creates a verified score event.
 - Guest profiles are browser-session based and do not yet provide email/social sign-in or cross-device account recovery. Do not describe them as fully authenticated accounts.
 - Daily/weekly competition scheduling, anti-abuse monitoring, moderation and prize operations remain future work. The Arena is an initial playable verified challenge system, not yet a full esports platform.
