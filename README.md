@@ -19,13 +19,16 @@ Open index.html in a browser, or serve the folder with any static web server. No
 - Sound toggle, accessible controls and reduced-motion support.
 - Responsive layout designed for mobile browsers.
 
-## Global Arena foundation
-- The Global Arena now has daily, weekly and all-time leaderboard views, plus a two-letter country filter.
-- `functions/api/arena/leaderboard.js` reads only verified score events from Neon Postgres. It never accepts score submissions from the browser.
-- `arena/schema.sql` defines the initial player and verified-score tables. These tables have been created and verified in the Neon project `ummah-quest-global-arena` (EU West 2).
-- The leaderboard intentionally shows no sample players. The API still needs the private `DATABASE_URL` secret configured in the Pages Functions environment before it can connect.
-- Secure player authentication, server-side challenge validation, tournament scheduling, and the score-submission workflow are still required before international competition can open.
-- Configure `DATABASE_URL` as a server-side Pages Function secret. Never put the database connection string in `app.js`, HTML, or other public files.
+## Global Arena
+
+- The live leaderboard reads only verified score events from Neon Postgres. Daily, weekly, all-time and country filters are available.
+- Guest player profiles are created server-side. A random session token is stored only as a SHA-256 hash in Neon and sent to the browser in a Secure, HttpOnly, SameSite cookie.
+- The server issues five-question challenges from its private question bank. Correct answers remain server-side; the submit endpoint checks every answer, expires attempts after 15 minutes, prevents re-use, and calculates the score itself.
+- The score API never accepts a client-supplied XP total. Only a completed server-validated attempt creates a verified score event.
+- Guest profiles are browser-session based and do not yet provide email/social sign-in or cross-device account recovery. Do not describe them as fully authenticated accounts.
+- Daily/weekly competition scheduling, anti-abuse monitoring, moderation and prize operations remain future work. The Arena is an initial playable verified challenge system, not yet a full esports platform.
+- Required Cloudflare Pages Functions secret: `DATABASE_URL`. Never place the database connection string in HTML, `app.js`, or other public files.
+- Database tables: run `arena/migrations/002_global_arena_sessions.sql` against the Neon `neondb` database. The migration is additive and preserves existing player and score rows.
 
 ## Content integrity
 Questions include source/reference labels. Quran questions refer to surah/ayah locations; hadith-based foundational knowledge cites well-known collections. This is an educational game, not a source of fatwas. Have qualified reviewers verify and expand the question bank before public launch. Do not add unverified narrations or attribute quotations without checking the original source.
