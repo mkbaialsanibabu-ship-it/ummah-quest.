@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import { json, getPlayer, sameOrigin } from "./_lib/arena-utils.js";
+import { json, getPlayer, sameOrigin } from "../arena/_lib/arena-utils.js";
 
 const TRACK_METERS = 1800;
 const MAX_PLAYERS = 4;
