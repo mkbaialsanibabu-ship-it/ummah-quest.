@@ -258,7 +258,7 @@ $("arenaRefresh").addEventListener("click",loadArenaLeaderboard);
 $("arenaCountryFilter").addEventListener("change",loadArenaLeaderboard);
 
 $("gameGrid").addEventListener("click",e=>{const link=e.target.closest("[data-page-link]");if(link){navigatePage(link.dataset.pageLink);return;}const card=e.target.closest("[data-game]");if(card){navigatePage("game");startGame(card.dataset.game);}});
-$("closeModal").addEventListener("click",closeModal);$("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal"))closeModal()});$("nextQuestion").addEventListener("click",next);
+$("closeModal").addEventListener("click",()=>{closeModal();navigatePage("home")});$("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal")){closeModal();navigatePage("home")}});$("nextQuestion").addEventListener("click",next);
 $("languageSelect").addEventListener("change",e=>{stopGuideVoice();lang=e.target.value;applyLanguage()});
 $("soundToggle").addEventListener("click",()=>{state.sound=!state.sound;save();$("soundToggle").textContent=state.sound?"♫":"♪";showToast(t(state.sound?"soundOn":"soundOff"))});
 function updateStreak(){const today=new Date().toISOString().slice(0,10);if(state.lastDay!==today){const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);state.streak=state.lastDay===yesterday?state.streak+1:1;state.lastDay=today;save()}}
