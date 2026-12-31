@@ -35,7 +35,27 @@ catch(error){console.warn("Saved progress could not be read; starting with safe 
 let state={...defaultState,...savedProgress};
 let lang="en",current=[],index=0,score=0,selected=false,activeGame="",activeStage=-1,dailyDone=!!state.dailyDone,heroSkillUsed=false,heroShieldReady=false;
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("uq-progress",JSON.stringify({...state,dailyDone}));renderStats();renderQuestMap();renderHeroes();renderWorld();renderRelics()}
+let uqPlayDropSdk=null,uqCloudSaveQueue=Promise.resolve(),uqCloudSaveTimer=null;
+function mergeQuestProgress(local,remote){
+ const merged={...remote,...local};
+ for(const key of ["xp","completed","streak"])merged[key]=Math.max(Number(local[key])||0,Number(remote[key])||0);
+ for(const key of ["badges","items","relics","worldVisits","hiddenTreasures"])merged[key]=[...new Set([...(Array.isArray(remote[key])?remote[key]:[]),...(Array.isArray(local[key])?local[key]:[])])];
+ if(Array.isArray(local.questLevels)||Array.isArray(remote.questLevels)){
+  const a=Array.isArray(local.questLevels)?local.questLevels:[],b=Array.isArray(remote.questLevels)?remote.questLevels:[];
+  merged.questLevels=Array.from({length:Math.max(a.length,b.length)},(_,i)=>{const left=a[i]||{},right=b[i]||{};return typeof left==="object"&&typeof right==="object"?{...right,...left,done:!!(left.done||right.done)}:(left||right)});
+ }
+ merged.dailyDone=!!(local.dailyDone||remote.dailyDone);return merged;
+}
+function queuePlayDropCloudSave(){
+ if(!uqPlayDropSdk||uqPlayDropSdk.host.phase!=="play")return;
+ clearTimeout(uqCloudSaveTimer);
+ uqCloudSaveTimer=setTimeout(()=>{
+  const snapshot={saveVersion:1,progress:{...state,dailyDone}};
+  const attempt=uqCloudSaveQueue.then(()=>uqPlayDropSdk.me.updateAppData(snapshot));
+  uqCloudSaveQueue=attempt.catch(error=>console.warn("UMMAH QUEST cloud save failed; local progress is safe.",error));
+ },900);
+}
+function save(){localStorage.setItem("uq-progress",JSON.stringify({...state,dailyDone}));renderStats();renderQuestMap();renderHeroes();renderWorld();renderRelics();queuePlayDropCloudSave()}
 function t(k){return translations[lang][k]||translations.en[k]||k}
 function tr(obj){return obj[lang]||obj.en}
 function renderStats(){const level=Math.floor(state.xp/100)+1;$("headerXp").textContent=state.xp;$("statXp").textContent=state.xp;$("statLevel").textContent=level;$("statStreak").textContent=state.streak;$("levelName").textContent=translations[lang].levelNames[Math.min(level-1,4)];$("dailyProgress").style.width=dailyDone?"100%":"0%";$("dailyStatus").textContent=dailyDone?"1 / 1":"0 / 1";$("badgesRow").innerHTML=["✦","۞","☾","♜"].map((b,i)=>'<span class="badge-lock '+(state.badges.includes(i)?"unlocked":"")+'">'+b+'</span>').join("");}
@@ -828,3 +848,27 @@ try{
  standalonePage.style.display="none";
  console.error("UMMAH QUEST navigation recovery:",error);
 }
+
+/* PlayDrop host: account login and cloud progress sync. Local play remains a fallback. */
+(async function initUMMAHPlayDrop(){
+ if(!window.playdrop||typeof window.playdrop.init!=="function")return;
+ try{
+  const sdk=await window.playdrop.init();uqPlayDropSdk=sdk;
+  const localProgress={...state,dailyDone},remoteProgress=sdk.me.appData?.data?.progress;
+  if(remoteProgress&&typeof remoteProgress==="object"){
+   const merged=mergeQuestProgress(localProgress,remoteProgress);state=merged;dailyDone=!!merged.dailyDone;
+   localStorage.setItem("uq-progress",JSON.stringify({...state,dailyDone}));
+   renderStats();renderQuestMap();renderHeroes();renderWorld();renderRelics();
+  }else queuePlayDropCloudSave();
+  sdk.me.onAuthChange(()=>{
+   const accountProgress=sdk.me.appData?.data?.progress;
+   if(accountProgress&&typeof accountProgress==="object"){
+    const merged=mergeQuestProgress({...state,dailyDone},accountProgress);state=merged;dailyDone=!!merged.dailyDone;
+    localStorage.setItem("uq-progress",JSON.stringify({...state,dailyDone}));
+    renderStats();renderQuestMap();renderHeroes();renderWorld();renderRelics();queuePlayDropCloudSave();
+   }
+  });
+  sdk.host.onPhaseChange(phase=>{if(phase==="play")queuePlayDropCloudSave()});
+  sdk.host.ready();
+ }catch(error){console.warn("PlayDrop connection unavailable; UMMAH QUEST will keep local progress.",error)}
+})();
